@@ -1,0 +1,44 @@
+%YAML 1.2
+---
+
+siesta:
+  version: "#SIESTA_VERSION#"
+  arch: "#CMAKE_SYSTEM_PROCESSOR#"
+  compiler: "#CMAKE_Fortran_COMPILER_ID#-#CMAKE_Fortran_COMPILER_VERSION#"
+  fflags: "#Fortran_FLAGS_CURRENT_multiline#"
+  fppflags: "<not-set>"
+  libs: "<not-set>"
+  build: "serial"
+  openmp: "no"
+  gemm3m: "no"
+  netcdf: "yes"
+  netcdf4: "yes"
+  netcdf4_mpi: "no"
+  metis: "no"
+  chess: "no"
+  elpa: "no"
+  flook: "yes"
+  pexsi: "no"
+
+energies:
+  Ebs:          -0.78394728E+01
+  Eions:           0.41477009E+02
+  Ena:           0.10999056E+02
+  Ekin:           0.16465895E+02
+  Enl:          -0.82451572E+00
+  Eso:           0.00000000E+00
+  Edftu:           0.00000000E+00
+  DEna:          -0.68186171E+00
+  DUscf:           0.48045975E-01
+  DUext:           0.00000000E+00
+  Exc:          -0.85791750E+01
+  Ecorrec:           0.00000000E+00
+  Emadel:           0.00000000E+00
+  Emeta:           0.00000000E+00
+  Emolmec:           0.00000000E+00
+  Ekinion:           0.00000000E+00
+  Eharris:          -0.24049564E+02
+  Etot:          -0.24049564E+02
+  FreeEng:          -0.24049638E+02
+
+...

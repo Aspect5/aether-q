@@ -1,0 +1,23 @@
+command: aether-q verify-phase0
+data_dir: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/siesta_graphene
+siesta_bin: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/.conda-env/bin/siesta
+pseudo_path: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/C.psml
+rerun_siesta: false
+rot_axis:
+- 0.2672612419124244
+- 0.5345224838248488
+- 0.8017837257372732
+rot_angle_rad: 0.73
+shift_ang:
+- 0.137
+- 0.219
+- 0.083
+tolerances:
+  raw_siesta_matel_h_eV: 1.0e-07
+  raw_siesta_matel_s: 1.0e-08
+  canonical_sym_h_eV: 1.0e-10
+  dm_hermiticity: 1.0e-12
+  algebraic_e3: 1.0e-10
+  rotated_overlap_consistency: 1.0e-06
+  dirac_K_gap_eV: 0.001
+  electron_count_abs_err: 0.0001

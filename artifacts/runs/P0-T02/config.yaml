@@ -1,0 +1,37 @@
+task_id: P0-T02
+phase: 0
+hypothesis_id: H-002
+compute_tier: 0
+parent_commit: 7d3c2c37ad4bb2fa9c9e66ec0ced36da7b535d52
+seed: 42
+n_random_rotations: 16
+tolerances:
+  hermiticity_tol_eV: 1.0e-10
+  overlap_min_eig_tol: 1.0e-08
+  algebraic_e3_tol: 1.0e-10
+  sisl_orbital_psi_tol: 1.0e-12
+  orthogonality_tol: 1.0e-12
+  homomorphism_tol: 1.0e-12
+kpts_fractional:
+- - 0.0
+  - 0.0
+  - 0.0
+- - 0.5
+  - 0.0
+  - 0.0
+- - 0.3333333333333333
+  - 0.6666666666666666
+  - 0.0
+- - 0.25
+  - 0.125
+  - 0.0
+- - 0.1
+  - 0.4
+  - 0.0
+spherical_harmonic_convention: sisl 0.20.0 real spherical harmonics (Condon-Shortley
+  phase included, m = -l..+l)
+rotation_convention: Y_l(R u) = D^(l)(R) Y_l(u); D^(l)(R) = (det R)^l D^(l)(R_proper);
+  M_rot^(n) = D(R) M_0^(n) D(R)^T
+note: SIESTA Hamiltonian eggbox metrics on real DFT outputs are evaluated when P0-T01
+  outputs are available; synthetic graphene DZP Hamiltonian used for Tier 0 algebraic
+  self-verification.
