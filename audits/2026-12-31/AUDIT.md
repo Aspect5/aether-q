@@ -77,7 +77,12 @@ includes two such rows. The exported K=4 certificate is fine.
 
 ### 8. Repository state
 - A clean clone of `6981e74` failed 12 of 110 tests. Eleven were caused by `.gitignore` excluding the
-  SIESTA `.DM` files. With those tracked, 109 of 110 pass in a clean clone.
+  SIESTA `.DM` files. With those tracked, 109 of 110 pass, but only on this Mac (next item).
+- `nv_bath.py:35` and `siesta_runner.py:22` hard-code `REPO_ROOT` to this Mac's folder. A clone therefore
+  reads from, and its tests write to, the original folder; on another machine the paths do not exist.
+  Not fixed here. With both lines changed to `Path(__file__).resolve().parents[2]` in a scratch clone, one
+  more test failed because the NV `.EIG` and `.KP` files were also ignored. Those are now tracked, and
+  the patched clone passes 109 of 110.
 - `.gitignore` also had `*.MD`, which hides every `.md` file on macOS. Fixed.
 - `test_redteam_phase0.py::test_attack_1` still fails. It flags a symmetry transform and tetrahedral
   coordinates in `nv_bath.py`. Both look legitimate; the test was not re-run after Phase 4. Left as is.
@@ -91,7 +96,9 @@ includes two such rows. The exported K=4 certificate is fine.
   LDL^T, and every constraint rebuilt from Jordan-Wigner operators. Block positivity was tested by
   numerical minimisation, not proved.
 - The same four certificates and the forged one in Lean 4.37.1 on director-compute.
-- The full test suite in a clean clone.
+- The full test suite in a clone, with and without the hard-coded paths.
+- The certificate checker accepts a Hamiltonian mismatch up to 1e-5. It was first set to 1e-8, which three
+  of the four failed; it was loosened after finding the exporter's 1e-6 rounding (finding 4).
 
 ## Reproduce
 ```

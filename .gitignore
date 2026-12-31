@@ -29,3 +29,5 @@ __pycache__/
 !data/pseudos/C.psml
 !data/siesta_*/**/*.DM
 !*.md
+!data/siesta_nv_diamond/**/*.EIG
+!data/siesta_nv_diamond/**/*.KP
