@@ -1,0 +1,62 @@
+{
+ "hubbard4_s0": {
+  "stationarity_exact": true,
+  "shifted_blocks_psd_exact": true,
+  "bound_arithmetic_exact": true,
+  "E_cert": -2.103599006698,
+  "H_match_err": 1.7763568394002505e-15,
+  "rounding_correction": -2.158933123709305e-15,
+  "constraint_err": 2.220446049250313e-15,
+  "min_block_eig_found": -5.7034883889754355e-15,
+  "min_trace_slack": -1.9539925233402755e-14,
+  "E_exact_diag": -2.102748483462074,
+  "E_cert_for_stated_H": -2.103599006698002,
+  "gap_to_exact": 0.0008505232359281578,
+  "PASS": true
+ },
+ "nv_3A2": {
+  "stationarity_exact": true,
+  "shifted_blocks_psd_exact": true,
+  "bound_arithmetic_exact": true,
+  "E_cert": 0.12119256543486936,
+  "H_match_err": 3.3009680503737204e-06,
+  "rounding_correction": 1.8319470128033477e-06,
+  "constraint_err": 0.0,
+  "min_block_eig_found": -3.346695936902656e-15,
+  "min_trace_slack": 0.0,
+  "E_exact_diag": 0.1211991879630513,
+  "E_cert_for_stated_H": 0.12119439738188217,
+  "gap_to_exact": 4.790581169131225e-06,
+  "PASS": true
+ },
+ "nv_1E": {
+  "stationarity_exact": true,
+  "shifted_blocks_psd_exact": true,
+  "bound_arithmetic_exact": true,
+  "E_cert": 0.1389145520567377,
+  "H_match_err": 4.557292998585982e-06,
+  "rounding_correction": 1.6818243771346108e-06,
+  "constraint_err": 8.881784197001252e-16,
+  "min_block_eig_found": -1.6462370674458337e-15,
+  "min_trace_slack": -4.884981308350689e-15,
+  "E_exact_diag": 0.13892501664031637,
+  "E_cert_for_stated_H": 0.13891623388111482,
+  "gap_to_exact": 8.782759201547696e-06,
+  "PASS": true
+ },
+ "wedge2_seed200_K4": {
+  "stationarity_exact": true,
+  "shifted_blocks_psd_exact": true,
+  "bound_arithmetic_exact": true,
+  "E_cert": -1.2952485052198273,
+  "H_match_err": 1.9849367092206194e-06,
+  "rounding_correction": -1.220317289893067e-06,
+  "constraint_err": 0.0,
+  "min_block_eig_found": -1.6446355964296605e-14,
+  "min_trace_slack": 0.0,
+  "E_exact_diag": -1.2742665801116844,
+  "E_cert_for_stated_H": -1.2952497255371171,
+  "gap_to_exact": 0.02098314542543278,
+  "PASS": true
+ }
+}

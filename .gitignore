@@ -1,5 +1,6 @@
 .tools/
 .conda-env/
+.psi4-env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -26,3 +27,5 @@ __pycache__/
 *.messages
 *.xml
 !data/pseudos/C.psml
+!data/siesta_*/**/*.DM
+!*.md
