@@ -1,0 +1,32 @@
+program: AETHER-Q
+phase: 0
+scope_lock: "Phase 0 ONLY (per AETHER-Q-Bridge Section 2 override directive)"
+agents:
+  dft_kernel:
+    status: active
+    phase_0_task: P0-T01
+    toolchain: ["siesta=5.4.2", "sisl=0.20.0", "numpy", "scipy"]
+    responsibility: "Localized-orbital DFT runner, sparse (H, S, DM) extraction, real-space eggbox probes on monolayer graphene."
+  formal_verifier:
+    status: active
+    phase_0_task: P0-T02
+    toolchain: ["python=3.12", "numpy", "scipy", "sisl=0.20.0"]
+    note: "Pure-Python algebraic/symbolic checkers only in Phase 0; Lean 4 deferred until Phase 1+."
+    responsibility: "O(3) real spherical harmonic Wigner-D representation, algebraic E(3) covariance (<1e-10), Hermiticity/SPD gates."
+  redteam_auditor:
+    status: active
+    phase_0_task: P0-T03
+    toolchain: ["pytest", "siesta=5.4.2", "sisl=0.20.0", "ast"]
+    responsibility: "Adversarial anti-mock audit, off-diagonal p-d/d-d Wigner-D attack, O(3) parity, eggbox physicality, tamper injection."
+  equivariant_ml:
+    status: deferred_phase_1
+    planned_stack: ["DeepH-pack 2026 (JAX/Flax) + DeepH-dock", "QuantumLab-ZY/HamGNN", "MACE-H"]
+    banned: ["legacy 2023 mzjb/DeepH-pack", "nonexistent pip install deeph2"]
+  manybody_oracle:
+    status: deferred_phase_2
+    planned_stack: ["libSDP + Psi4 (v2RDM SDP)", "NQS / TorFormer (VMC upper bound)"]
+    target_wedge: "Wedge 1: Certified Dual-Bracketed NQS + v2RDM Quantum Embedding"
+  rlvr_search:
+    status: deferred_phase_3
+    planned_stack: ["GRPO over symbolic v2RDM SDP cutting planes", "AtomBench", "Wyckoff-exact tokenization"]
+    target_wedge: "Wedge 2: Exact-Certified RLVR SDP Cutting Planes"

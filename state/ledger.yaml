@@ -1,0 +1,70 @@
+program: AETHER-Q
+phase: 0
+phase_0_gate: IN_PROGRESS
+bridge_doc_id: "1n8pIqezIthQr5ONZifbu6-FUBnjpMcMz9-SxYiaaN58"
+scope_lock: "Phase 0 ONLY; pause for PI sign-off after updating AETHER-Q-Bridge Sections 3 & 4."
+forbidden_in_phase_0:
+  - "Lean 4 / mathlib4"
+  - "PySCF"
+  - "Psi4"
+  - "libSDP"
+  - "e3nn"
+  - "GRPO / vLLM / SGLang"
+  - "legacy 2023 mzjb/DeepH-pack"
+hardware:
+  tier_0_1_local:
+    host: "Apple M4 Pro (macOS arm64)"
+    ram_gb: 48
+    role: "Primary Phase 0 SIESTA/sisl + Tier 0 algebraic verification host"
+  tier_0_1_node:
+    host: "ubuntu@director-compute"
+    cpu: "32 vCPU Intel Xeon Platinum 8488C"
+    ram_gib: 61
+    role: "Durable mirror and Linux backup host"
+  tier_2_cluster:
+    provider: "Altera Azure credit"
+    status: "locked_until_phase_0_and_tier1_smoke_pass"
+    spent_usd: 0.0
+  excluded_hosts:
+    - host: "wrx80"
+      reason: "busy_do_not_disturb"
+budget:
+  phase_0_wall_cap_minutes: 15
+  max_retries_per_blocker: 3
+  tier_0_wall_min: 0.0
+  tier_1_wall_min: 0.0
+  tier_2_gpu_hours: 0.0
+phase_0_gates:
+  - id: G0-1
+    name: "SIESTA monolayer graphene SCF convergence + sisl sparse (H, S) extraction"
+    task_id: P0-T01
+    status: PENDING
+  - id: G0-2
+    name: "Sparsity, Hermiticity (<1e-10 eV), SPD overlap, charge conservation, Dirac K-point check"
+    task_id: P0-T01
+    status: PENDING
+  - id: G0-3
+    name: "Split E(3) check: algebraic Wigner-D (<1e-10) + real rotated SIESTA eggbox report"
+    task_id: P0-T02
+    status: PENDING
+  - id: G0-4
+    name: "One-command CLI (aether-q verify-phase0) + redteam_auditor signed PASS"
+    task_id: P0-T03
+    status: PENDING
+dag_nodes:
+  P0-T01:
+    assignee: dft_kernel
+    tier: 1
+    hypothesis_id: H-001
+    status: PENDING
+  P0-T02:
+    assignee: formal_verifier
+    tier: 0
+    hypothesis_id: H-002
+    status: PENDING
+  P0-T03:
+    assignee: redteam_auditor
+    tier: 1
+    depends_on: [P0-T01, P0-T02]
+    status: PENDING
+audit_artifact: null

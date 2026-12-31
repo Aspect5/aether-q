@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aether-q"
+version = "0.0.1"
+description = "Project Aether-Q: Certified Label-Free Quantum Discovery Engine (Phase 0 Verification Harness)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "sisl>=0.20.0",
+    "pyyaml",
+]
+
+[project.scripts]
+aether-q = "aether_q.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
