@@ -1,0 +1,93 @@
+{
+ "lean": "4.37.1",
+ "results": [
+  {
+   "certificate": "hubbard4_s0_lean_cert.json",
+   "expected": "pass",
+   "returncode": 0,
+   "as_expected": true,
+   "bound_for_stated_H": "-1051799503349 / 500000000000",
+   "message": ""
+  },
+  {
+   "certificate": "nv_3A2_lean_cert.json",
+   "expected": "pass",
+   "returncode": 0,
+   "as_expected": true,
+   "bound_for_stated_H": "39329810539074862009160063212846495523634455153077 / 324518553658426726783156020576256000000000000000000",
+   "message": ""
+  },
+  {
+   "certificate": "nv_1E_lean_cert.json",
+   "expected": "pass",
+   "returncode": 0,
+   "as_expected": true,
+   "bound_for_stated_H": "4508070013246786857029277529109357404925960933873 / 32451855365842672678315602057625600000000000000000",
+   "message": ""
+  },
+  {
+   "certificate": "wedge2_grpo_cut_lean_cert.json",
+   "expected": "pass",
+   "returncode": 0,
+   "as_expected": true,
+   "bound_for_stated_H": "-869227919192739980117688500486849 / 671088640000000000000000000000000",
+   "message": ""
+  },
+  {
+   "certificate": "forged_zero_trace_bounds.json",
+   "expected": "reject",
+   "returncode": 1,
+   "as_expected": true,
+   "bound_for_stated_H": null,
+   "message": "physics: trace bound 0/1 of block 'd1a' is too small"
+  },
+  {
+   "certificate": "forged_constraint_rhs.json",
+   "expected": "reject",
+   "returncode": 1,
+   "as_expected": true,
+   "bound_for_stated_H": null,
+   "message": "physics: constraint row 41 does not hold for the stated electron counts and spin"
+  },
+  {
+   "certificate": "forged_block_constant.json",
+   "expected": "reject",
+   "returncode": 1,
+   "as_expected": true,
+   "bound_for_stated_H": null,
+   "message": "physics: block 'd1a' entry (0,0) is not the operator it claims to be"
+  },
+  {
+   "certificate": "forged_objective.json",
+   "expected": "reject",
+   "returncode": 1,
+   "as_expected": true,
+   "bound_for_stated_H": null,
+   "message": "physics: c_int is not a rounding of the stated Hamiltonian (difference -2.000000 Ha)"
+  },
+  {
+   "certificate": "forged_spin_label.json",
+   "expected": "reject",
+   "returncode": 1,
+   "as_expected": true,
+   "bound_for_stated_H": null,
+   "message": "physics: constraint row 41 does not hold for the stated electron counts and spin"
+  },
+  {
+   "certificate": "forged_cut_trace_bound.json",
+   "expected": "reject",
+   "returncode": 1,
+   "as_expected": true,
+   "bound_for_stated_H": null,
+   "message": "physics: trace bound of cut 'cut_00_t2_aa_b' is too small"
+  },
+  {
+   "certificate": "forged_cut_basis.json",
+   "expected": "reject",
+   "returncode": 1,
+   "as_expected": true,
+   "bound_for_stated_H": null,
+   "message": "physics: block 'cut_00_t2_aa_b' entry (0,0) is not the operator it claims to be"
+  }
+ ]
+}

@@ -32,7 +32,7 @@ import sisl
 import yaml
 from pyscf import ao2mo, fci, gto, scf
 
-REPO_ROOT = Path("/Users/pseelma1/Desktop/Antigravity Repos/aether-q")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 PARENT_COMMIT = "9dd08d994384f56e559d085afb7c93322949cb8e"
 DEFAULT_SIESTA_BIN = REPO_ROOT / ".conda-env" / "bin" / "siesta"
 DEFAULT_C_PSEUDO = REPO_ROOT / "data" / "pseudos" / "C.psml"

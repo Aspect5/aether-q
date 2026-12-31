@@ -371,11 +371,366 @@ def verifyBlockPsd
     ldltMinD := ldltMinD
   }
 
+/-! ### Physics binding
+
+Everything below rebuilds the electronic problem from `n_orb`, `n_alpha`, `n_beta`, `spin_s` and the
+Hamiltonian integrals in the file, using Jordan-Wigner operators on bitmask basis states, and checks
+that `c`, `A`, `b`, every `F` block and every trace bound in the certificate describe that problem.
+Mode `p` (alpha) is bit `p`; mode `p` (beta) is bit `m + p`. All arithmetic is exact `Int`. -/
+
+/-- A ladder operator: `(isCreation, mode)`. A product lists its operators left to right. -/
+abbrev Ops := List (Bool × Nat)
+
+/-- Sparse integer combination of basis states. -/
+abbrev SVec := Array (Nat × Int)
+
+def popcount (s n : Nat) : Nat :=
+  (List.range n).foldl (fun acc i => if s.testBit i then acc + 1 else acc) 0
+
+/-- Apply a product of ladder operators to a basis state (rightmost operator first). -/
+def applyOps (ops : Ops) (s0 : Nat) : Option (Nat × Int) :=
+  ops.foldr (fun op acc =>
+    match acc with
+    | none => none
+    | some (s, sg) =>
+      let (cre, p) := op
+      if s.testBit p == cre then none
+      else
+        let sg' := if popcount s p % 2 == 0 then sg else -sg
+        some (s ^^^ (1 <<< p), sg')) (some (s0, 1))
+
+structure Sector where
+  m : Nat
+  states : Array Nat
+  /-- position of each basis state in `states`, or `states.size` when outside the sector -/
+  pos : Array Nat
+
+def Sector.build (m na nb : Nat) : Sector := Id.run do
+  let full := 1 <<< (2 * m)
+  let mut states : Array Nat := #[]
+  for s in [0:full] do
+    if popcount s m == na && popcount (s >>> m) m == nb then
+      states := states.push s
+  let mut pos := Array.replicate full states.size
+  for i in [0:states.size] do
+    pos := pos.set! states[i]! i
+  return { m := m, states := states, pos := pos }
+
+/-- Add `w * (O + O^T)`, restricted to the sector, to a dense row-major matrix. -/
+def addSymOp (S : Sector) (M0 : Array Int) (w : Int) (ops : Ops) : Array Int := Id.run do
+  let d := S.states.size
+  let mut M := M0
+  for j in [0:d] do
+    match applyOps ops S.states[j]! with
+    | none => pure ()
+    | some (t, sg) =>
+      let i := S.pos[t]!
+      if i < d then
+        M := M.modify (i * d + j) (· + w * sg)
+        M := M.modify (j * d + i) (· + w * sg)
+  return M
+
+def pairsLt (m : Nat) : Array (Nat × Nat) := Id.run do
+  let mut out := #[]
+  for i in [0:m] do
+    for j in [i+1:m] do
+      out := out.push (i, j)
+  return out
+
+def pairsAll (m : Nat) : Array (Nat × Nat) := Id.run do
+  let mut out := #[]
+  for i in [0:m] do
+    for j in [0:m] do
+      out := out.push (i, j)
+  return out
+
+def packUpper (gens : Array Ops) (bra : Ops → Ops) : Array Ops := Id.run do
+  let mut out := #[]
+  for j in [0:gens.size] do
+    for i in [0:j+1] do
+      out := out.push (bra gens[i]! ++ gens[j]!)
+  return out
+
+def dagger (o : Ops) : Ops := (o.map (fun (c, p) => (!c, p))).reverse
+
+/-- RDM coordinates in file order: d1a, d1b, d2aa, d2bb, d2ab, each packed upper column-major. -/
+def coordinateOps (m : Nat) : Array Ops :=
+  let d1 (o : Nat) := (Array.range m).map (fun k => [(false, o + k)])
+  let d2 (o : Nat) := (pairsLt m).map (fun (k, l) => [(false, o + l), (false, o + k)])
+  let ab := (pairsAll m).map (fun (k, l) => [(false, m + l), (false, k)])
+  #[d1 0, d1 m, d2 0, d2 m, ab].foldl (fun acc g => acc ++ packUpper g dagger) #[]
+
+/-- Block definitions. Block entry `(r,q)` is the sum over parts of `<O_r^dag O_q>`, so every block is
+    PSD for every state by construction. -/
+def blockGenerators (m : Nat) (name : String) : Option (Array (Array Ops)) :=
+  let a := 0
+  let b := m
+  let single (cre : Bool) (o : Nat) := (Array.range m).map (fun k => [(cre, o + k)])
+  let same (cre : Bool) (o : Nat) := (pairsLt m).map (fun (k, l) => [(cre, o + l), (cre, o + k)])
+  let mixed (cre : Bool) := (pairsAll m).map (fun (k, l) => [(cre, m + l), (cre, k)])
+  let ph (o1 o2 : Nat) := (pairsAll m).map (fun (k, l) => [(true, o2 + l), (false, o1 + k)])
+  let anti (g : Array Ops) := some #[g, g.map dagger]
+  let pairK (o1 o2 : Nat) : Array Ops := (pairsLt m).foldl (fun acc (i, j) =>
+    acc ++ (Array.range m).map (fun k => [(true, o1 + i), (true, o1 + j), (false, o2 + k)])) #[]
+  let ijk (o1 o2 : Nat) : Array Ops := (pairsAll m).foldl (fun acc (i, j) =>
+    acc ++ (Array.range m).map (fun k => [(true, o1 + i), (true, o2 + j), (false, o2 + k)])) #[]
+  match name with
+  | "d1a" => some #[single false a]
+  | "d1b" => some #[single false b]
+  | "q1a" => some #[single true a]
+  | "q1b" => some #[single true b]
+  | "d2aa" => some #[same false a]
+  | "d2bb" => some #[same false b]
+  | "d2ab" => some #[mixed false]
+  | "q2aa" => some #[same true a]
+  | "q2bb" => some #[same true b]
+  | "q2ab" => some #[mixed true]
+  | "g2_ab" => some #[ph a b]
+  | "g2_ba" => some #[ph b a]
+  | "g2_spin" => some #[ph a a ++ ph b b]
+  | "t2_aa_b" => anti (pairK a b)
+  | "t2_bb_a" => anti (pairK b a)
+  | "t2_spin_p" => anti (pairK a a ++ ijk a b)
+  | "t2_spin_m" => anti (pairK b b ++ ijk b a)
+  | _ => none
+
+/-- Images `O_r |s>` for every generator `r` (outer) and sector state `s` (inner). -/
+def images (S : Sector) (gens : Array Ops) : Array (Array SVec) :=
+  gens.map (fun o => S.states.map (fun s => match applyOps o s with
+    | none => #[]
+    | some t => #[t]))
+
+/-- Images of the combined generators `C_b = sum_r V[r][b] O_r`. -/
+def combine (S : Sector) (img : Array (Array SVec)) (V : Array (Array Int)) (nc : Nat) :
+    Array (Array SVec) :=
+  (Array.range nc).map (fun b => (Array.range S.states.size).map (fun s => Id.run do
+    let mut acc : SVec := #[]
+    for r in [0:img.size] do
+      let w : Int := V[r]![b]!
+      if w != 0 then
+        for (t, c) in img[r]![s]! do
+          match acc.findIdx? (fun e => e.1 == t) with
+          | some k => acc := acc.set! k (t, acc[k]!.2 + w * c)
+          | none => acc := acc.push (t, w * c)
+    return acc))
+
+/-- For one generator, list `(sector index, coefficient)` under each target basis state. -/
+def invert (m : Nat) (im : Array SVec) : Array SVec := Id.run do
+  let mut out : Array SVec := Array.replicate (1 <<< (2 * m)) #[]
+  for s in [0:im.size] do
+    for (t, c) in im[s]! do
+      out := out.modify t (·.push (s, c))
+  return out
+
+/-- Add `w * (G + G^T)` with `G[s',s] = <O_r s' | O_q s>` (`inv` describes `O_r`, `im` describes `O_q`). -/
+def addGram (d : Nat) (M0 : Array Int) (w : Int) (inv : Array SVec) (im : Array SVec) : Array Int := Id.run do
+  let mut M := M0
+  for s in [0:d] do
+    for (t, c) in im[s]! do
+      for (s', c') in inv[t]! do
+        M := M.modify (s' * d + s) (· + w * c * c')
+        M := M.modify (s * d + s') (· + w * c * c')
+  return M
+
+/-- Largest Gershgorin row sum `M_ii + sum_j |M_ij|` of a dense row-major symmetric matrix. -/
+def gershUpper (d : Nat) (M : Array Int) : Int := Id.run do
+  let mut best : Int := 0
+  for i in [0:d] do
+    let mut row := M[i * d + i]!
+    for j in [0:d] do
+      if j != i then row := row + intAbs M[i * d + j]!
+    if i == 0 || row > best then best := row
+  return best
+
+def isZeroMat (M : Array Int) : Bool := M.all (· == 0)
+
+/-- `M` is a scalar multiple of `K`. -/
+def isMultipleOf (M K : Array Int) : Bool :=
+  match K.findIdx? (· != 0) with
+  | none => isZeroMat M
+  | some k => (Array.range M.size).all (fun i => M[i]! * K[k]! == K[i]! * M[k]!)
+
+/-- Twice the total spin, read exactly from the JSON number `spin_s` (`null` means unrestricted). -/
+def parseTwoS (root : Json) : Except String (Option Nat) := do
+  let v ← getObjField root "spin_s" "root"
+  match v with
+  | .null => return none
+  | .num n =>
+    let den : Int := Int.ofNat (10 ^ n.exponent)
+    let t := 2 * n.mantissa
+    if t < 0 || t % den != 0 then throw "spin_s must be a non-negative half-integer"
+    return some (t / den).toNat
+  | _ => throw "spin_s must be a number or null"
+
+def parseTuple (j : Json) (len : Nat) (ctx : String) : Except String (Array Int) := do
+  match j.getArr? with
+  | .ok a =>
+    if a.size != len then throw s!"{ctx}: expected length {len}, got {a.size}"
+    parseIntStrArray a ctx
+  | .error e => throw s!"{ctx}: {e}"
+
+/-- Check the certificate's problem data against first-principles operators. Returns a rational lower
+    bound on the smallest eigenvalue of `H_stated - H_certificate` in the sector: the certificate's `c`
+    may be a rounded version of the stated integrals, and this is the rigorous cost of that rounding. -/
+def verifyPhysics (root : Json) (nRdm mHom : Nat) (probDen bDen tDen : Int)
+    (blockNames : Array String) (blockDims : Array Nat) (traceBounds cInt bInt : Array Int) :
+    Except String (ExactRat × String) := do
+  let m ← getNatField root "n_orb" "root"
+  let na ← getNatField root "n_alpha" "root"
+  let nb ← getNatField root "n_beta" "root"
+  if m == 0 || m > 6 then throw s!"physics: n_orb={m} outside the supported range 1..6"
+  if na > m || nb > m then throw s!"physics: electron counts ({na},{nb}) exceed n_orb={m}"
+  let twoS ← parseTwoS root
+  let absSz := if na ≥ nb then na - nb else nb - na
+  if let some ts := twoS then
+    let top := Nat.min (na + nb) (2 * m - na - nb)
+    if ts < absSz || ts > top || (ts + absSz) % 2 != 0 then
+      throw s!"physics: spin sector 2S={ts} is empty for n_orb={m}, n_alpha={na}, n_beta={nb}"
+  let S := Sector.build m na nb
+  let d := S.states.size
+  let zero : Array Int := Array.replicate (d * d) 0
+  let coords := coordinateOps m
+  if coords.size != nRdm then
+    throw s!"physics: n_rdm_vars={nRdm}, expected {coords.size} for n_orb={m}"
+  -- Every coordinate operator as a sparse list of (index, value) for X + X^T; the last one is 2*I.
+  let sparse (M : Array Int) : SVec := Id.run do
+    let mut out := #[]
+    for i in [0:M.size] do
+      if M[i]! != 0 then out := out.push (i, M[i]!)
+    return out
+  let X := (coords.map (fun o => sparse (addSymOp S zero 1 o))).push (sparse (addSymOp S zero 1 []))
+  let addX (M0 : Array Int) (w : Int) (x : Nat) : Array Int :=
+    X[x]!.foldl (fun M (i, v) => M.modify i (· + w * v)) M0
+
+  -- 1. Objective: compare sum_x c_x X_x with the Hamiltonian built from the stated integrals.
+  let ham ← getObjField root "hamiltonian" "root"
+  let hDen ← getIntFromStrField ham "denominator" "hamiltonian"
+  if hDen <= 0 then throw "hamiltonian.denominator must be > 0"
+  let h1 ← parseIntStrArray (← getArrField ham "h1e_int" "hamiltonian") "hamiltonian.h1e_int"
+  let g2 ← parseIntStrArray (← getArrField ham "g2e_chem_int" "hamiltonian") "hamiltonian.g2e_chem_int"
+  if h1.size != m * m then throw s!"hamiltonian.h1e_int: expected {m * m} entries, got {h1.size}"
+  if g2.size != m * m * m * m then throw s!"hamiltonian.g2e_chem_int: expected {m ^ 4} entries, got {g2.size}"
+  let mut H := zero  -- accumulates 2 * hDen * (H + H^T)
+  for p in [0:m] do
+    for q in [0:m] do
+      let v := h1[p * m + q]!
+      if v != 0 then
+        for o in [0, m] do
+          H := addSymOp S H (2 * v) [(true, o + p), (false, o + q)]
+      for r in [0:m] do
+        for s in [0:m] do
+          let w := g2[((p * m + q) * m + r) * m + s]!
+          if w != 0 then
+            for o1 in [0, m] do
+              for o2 in [0, m] do
+                H := addSymOp S H w [(true, o1 + p), (true, o2 + r), (false, o2 + s), (false, o1 + q)]
+  let mut C := zero  -- accumulates probDen * (Hc + Hc^T)
+  for x in [0:nRdm] do
+    if cInt[x]! != 0 then C := addX C cInt[x]! x
+  let mut diffMin : Int := 0
+  for i in [0:d] do
+    let mut row : Int := 0
+    for j in [0:d] do
+      let v := probDen * H[i * d + j]! - 2 * hDen * C[i * d + j]!
+      row := if i == j then row + v else row - intAbs v
+    if i == 0 || row < diffMin then diffMin := row
+  let rounding ← ExactRat.normalize diffMin (4 * hDen * probDen).toNat
+  if diffMin * 10000 < -(4 * hDen * probDen) then
+    throw s!"physics: c_int is not a rounding of the stated Hamiltonian (difference {rounding.toDecimalTrunc 6} Ha)"
+
+  -- 2. Linear constraints: each row must be an operator identity on the sector, or a multiple of
+  --    S^2 - s(s+1), which vanishes on states of the stated spin.
+  let mut K := zero  -- 4 * (S^2 - s(s+1)), doubled by symmetrisation
+  if let some ts := twoS then
+    for p in [0:m] do
+      for q in [0:m] do
+        K := addSymOp S K 4 [(true, m + p), (false, p), (true, q), (false, m + q)]
+    let sz : Int := Int.ofNat na - Int.ofNat nb
+    K := addSymOp S K (sz * (sz + 2) - Int.ofNat (ts * (ts + 2))) []
+  let mut rows : Array (Array Int) := (Array.range mHom).map (fun r =>
+    addSymOp S zero (-(probDen * bInt[r]!)) [])
+  let aArr ← getArrField root "A_hom_triplets" "root"
+  for i in [0:aArr.size] do
+    let t ← parseTuple aArr[i]! 3 s!"A[{i}]"
+    let r ← checkNatIndex t[0]! mHom s!"A[{i}][0]"
+    let x ← checkNatIndex t[1]! (nRdm + 1) s!"A[{i}][1]"
+    rows := rows.modify r (fun M => addX M (bDen * t[2]!) x)
+  let mut spinRows : Nat := 0
+  for r in [0:mHom] do
+    if !isZeroMat rows[r]! then
+      if twoS.isSome && isMultipleOf rows[r]! K then spinRows := spinRows + 1
+      else throw s!"physics: constraint row {r} does not hold for the stated electron counts and spin"
+
+  -- 3. Blocks: F(x) must equal the Gram matrix of the named generators, and its trace bound must hold.
+  let fObj ← getObjField root "F_hom_unscaled_triplets" "root"
+  for bi in [0:blockNames.size] do
+    let name := blockNames[bi]!
+    let dim := blockDims[bi]!
+    let (parts, factor) ← (do
+      match blockGenerators m name with
+      | some gens => return (gens.map (images S), (1 : Int))
+      | none =>
+        let cut ← match (root.getObjVal? "cut_bases").bind (·.getObjVal? name) with
+          | .ok j => .ok j
+          | .error _ => .error s!"physics: block '{name}' is neither a known block nor listed in cut_bases"
+        let src ← getStrField cut "source_block" s!"cut_bases.{name}"
+        let gens ← match blockGenerators m src with
+          | some g => .ok g
+          | none => .error s!"physics: cut '{name}' has unknown source block '{src}'"
+        let vRows ← getArrField cut "V_int" s!"cut_bases.{name}"
+        let n := gens[0]!.size
+        if vRows.size != n then throw s!"physics: cut '{name}' has {vRows.size} rows, expected {n}"
+        let mut V : Array (Array Int) := #[]
+        for i in [0:n] do
+          V := V.push (← parseTuple vRows[i]! dim s!"cut_bases.{name}[{i}]")
+        -- Tr(V^T T V) <= lambda_max(V^T V) * Tr(T), so the bound below uses the source block's trace.
+        let mut gram : Array Int := Array.replicate (dim * dim) 0
+        for i in [0:dim] do
+          for j in [0:dim] do
+            let mut v : Int := 0
+            for r in [0:n] do v := v + V[r]![i]! * V[r]![j]!
+            gram := gram.set! (i * dim + j) v
+        let srcImg := gens.map (images S)
+        let mut tr := zero
+        for p in srcImg do
+          for im in p do tr := addGram d tr 1 (invert m im) im
+        let limit := gershUpper dim gram * gershUpper d tr
+        if limit * tDen > 2 * traceBounds[bi]! then
+          throw s!"physics: trace bound of cut '{name}' is too small"
+        return (srcImg.map (fun p => combine S p V dim), 0) : Except String (Array (Array (Array SVec)) × Int))
+    for p in parts do
+      if p.size != dim then throw s!"physics: block '{name}' has dim {dim}, expected {p.size}"
+    let inv := parts.map (fun p => p.map (invert m))
+    if factor == 1 then
+      let mut tr := zero  -- symmetrised, hence twice the trace operator
+      for k in [0:parts.size] do
+        for r in [0:dim] do tr := addGram d tr 1 inv[k]![r]! parts[k]![r]!
+      if gershUpper d tr * tDen > 2 * traceBounds[bi]! then
+        throw s!"physics: trace bound {traceBounds[bi]!}/{tDen} of block '{name}' is too small"
+    let mut entries : Array (Array (Nat × Int)) := Array.replicate (dim * dim) #[]
+    let fArr ← getArrField fObj name "F_hom_unscaled_triplets"
+    for i in [0:fArr.size] do
+      let t ← parseTuple fArr[i]! 4 s!"F[{name}][{i}]"
+      let r ← checkNatIndex t[0]! dim s!"F[{name}][{i}][0]"
+      let q ← checkNatIndex t[1]! dim s!"F[{name}][{i}][1]"
+      let x ← checkNatIndex t[2]! (nRdm + 1) s!"F[{name}][{i}][2]"
+      entries := entries.modify (r * dim + q) (·.push (x, t[3]!))
+    for r in [0:dim] do
+      for q in [r:dim] do
+        let mut M := zero
+        for k in [0:parts.size] do M := addGram d M (-1) inv[k]![r]! parts[k]![q]!
+        for (x, v) in entries[r * dim + q]! do M := addX M v x
+        if !isZeroMat M then
+          throw s!"physics: block '{name}' entry ({r},{q}) is not the operator it claims to be"
+
+  let spinTxt := match twoS with | some ts => s!"2S={ts}" | none => "any spin"
+  return (rounding, s!"n_orb={m}, n_alpha={na}, n_beta={nb}, {spinTxt}, sector_dim={d}, spin_rows={spinRows}")
+
 def verifyCertificateJson (root : Json) (checkLdlt : Bool := true) : Except String String := do
   -- 0. Schema & scalar dimensions
   let schemaVer ← getStrField root "schema_version" "root"
-  if schemaVer != "aether_q.lean4_dual_cert.v1" then
-    throw s!"Unsupported schema_version '{schemaVer}' (expected 'aether_q.lean4_dual_cert.v1')"
+  if schemaVer != "aether_q.lean4_dual_cert.v2" then
+    throw s!"Unsupported schema_version '{schemaVer}' (expected 'aether_q.lean4_dual_cert.v2')"
 
   let nRdmVars ← getNatField root "n_rdm_vars" "root"
   let nHomVars ← getNatField root "n_hom_vars" "root"
@@ -544,6 +899,11 @@ def verifyCertificateJson (root : Json) (checkLdlt : Bool := true) : Except Stri
   if !ExactRat.eq eCertComp eCertClaimed then
     throw s!"E_certified_rat MISMATCH: computed {eCertComp.toString} ({eCertComp.toDecimalTrunc 12}) != claimed {eCertClaimed.toString}"
 
+  -- 3. Bind the problem data to the stated Hamiltonian and electron sector
+  let (rounding, sectorTxt) ← verifyPhysics root nRdmVars mHomEq probDen bDen tDen
+    blockNames blockDims traceBounds cInt bInt
+  let eStated := ExactRat.add eCertComp rounding
+
   let allStrictlyPsd := blockResults.all (fun b => b.shiftInt == 0 && b.strictlyDD)
   let claimedAllPsd ← getBoolField root "all_blocks_strictly_psd" "root"
   if claimedAllPsd && !allStrictlyPsd then
@@ -579,6 +939,10 @@ def verifyCertificateJson (root : Json) (checkLdlt : Bool := true) : Except Stri
   lines := lines.push s!"E_certified_rat:           {eCertComp.toString}"
   lines := lines.push s!"E_certified_dec_12_trunc:  {eCertComp.toDecimalTrunc 12}"
   lines := lines.push s!"E_certified_dec_15_trunc:  {eCertComp.toDecimalTrunc 15}"
+  lines := lines.push s!"physics_binding:           {sectorTxt}"
+  lines := lines.push s!"rounding_correction:       {rounding.toDecimalTrunc 15}"
+  lines := lines.push s!"E_bound_stated_H_rat:      {eStated.toString}"
+  lines := lines.push s!"E_bound_stated_H_dec_12:   {eStated.toDecimalTrunc 12} (lower bound for the integrals in this file)"
   lines := lines.push "STATUS: VERIFIED (PASS)"
   return String.intercalate "\n" lines.toList
 

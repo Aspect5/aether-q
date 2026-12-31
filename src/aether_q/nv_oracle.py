@@ -41,6 +41,7 @@ from aether_q.nqs_vmc import (
     validate_active_space,
 )
 from aether_q.sdp_certificate_verifier import (
+    LEAN_VERIFIER_PATH,
     export_rationalized_lean_cert,
     verify_certificate,
     verify_certificate_file,
@@ -52,9 +53,6 @@ DEFAULT_BUNDLE_PATH = Path("artifacts/runs/P4-T01a/nv_active_space.npz")
 DEFAULT_OUT_DIR = Path("artifacts/runs/P4-T01b")
 DEFAULT_REMOTE_HOST = "ubuntu@director-compute"
 DEFAULT_REMOTE_LEAN_BIN = "/home/ubuntu/.elan/bin/lean"
-DEFAULT_REMOTE_LEAN_SCRIPT = (
-    "/home/peteragent/agent-lab/programs/aether-q/lean_verifier/VerifySdpCert.lean"
-)
 
 
 def load_nv_bundle(bundle_path: Path | str) -> Dict[str, Any]:
@@ -239,7 +237,6 @@ def verify_lean_cert_remote(
     lean_json_path: Path | str,
     remote_host: str = DEFAULT_REMOTE_HOST,
     remote_lean_bin: str = DEFAULT_REMOTE_LEAN_BIN,
-    remote_lean_script: str = DEFAULT_REMOTE_LEAN_SCRIPT,
     skip_ldlt: bool = False,
     timeout_s: int = 120,
 ) -> Dict[str, Any]:
@@ -248,6 +245,7 @@ def verify_lean_cert_remote(
     if not lp.exists():
         raise FileNotFoundError(f"Lean certificate JSON not found: {lp}")
     remote_tmp = f"/tmp/aether_q_{os.getpid()}_{lp.name}"
+    remote_lean_script = f"{remote_tmp}.lean"
     t0 = time.perf_counter()
     try:
         scp_proc = subprocess.run(
@@ -257,6 +255,14 @@ def verify_lean_cert_remote(
             timeout=timeout_s,
             check=False,
         )
+        if scp_proc.returncode == 0:
+            scp_proc = subprocess.run(
+                ["scp", "-q", "-o", "ConnectTimeout=15", str(LEAN_VERIFIER_PATH), f"{remote_host}:{remote_lean_script}"],
+                capture_output=True,
+                text=True,
+                timeout=timeout_s,
+                check=False,
+            )
         if scp_proc.returncode != 0:
             raise RuntimeError(
                 f"scp failed ({scp_proc.returncode}): {scp_proc.stderr.strip()}"
@@ -277,7 +283,7 @@ def verify_lean_cert_remote(
             "returncode": int(lean_proc.returncode),
             "wall_time_s": float(wall_s),
             "remote_host": remote_host,
-            "remote_script": remote_lean_script,
+            "remote_script": LEAN_VERIFIER_PATH.name,
             "stdout": lean_proc.stdout.strip(),
             "stderr": lean_proc.stderr.strip(),
             **parsed,
@@ -285,7 +291,7 @@ def verify_lean_cert_remote(
     finally:
         # Always remove temporary certificate from remote /tmp
         subprocess.run(
-            ["ssh", "-o", "ConnectTimeout=10", remote_host, f"rm -f {remote_tmp}"],
+            ["ssh", "-o", "ConnectTimeout=10", remote_host, f"rm -f {remote_tmp} {remote_lean_script}"],
             capture_output=True,
             text=True,
             timeout=30,
@@ -316,7 +322,6 @@ def _solve_single_state(
     verify_lean_remote: bool = False,
     remote_host: str = DEFAULT_REMOTE_HOST,
     remote_lean_bin: str = DEFAULT_REMOTE_LEAN_BIN,
-    remote_lean_script: str = DEFAULT_REMOTE_LEAN_SCRIPT,
 ) -> Dict[str, Any]:
     """Run FCI + DQG v2RDM SDP + independent verifier (+ optional Lean 4) + SJ-NBF VMC."""
     n_orb = int(h1e.shape[0])
@@ -383,7 +388,6 @@ def _solve_single_state(
                 lean_json_path,
                 remote_host=remote_host,
                 remote_lean_bin=remote_lean_bin,
-                remote_lean_script=remote_lean_script,
                 skip_ldlt=False,
             )
 
@@ -533,7 +537,6 @@ def run_nv_oracle(
     out_dir: Path | str = DEFAULT_OUT_DIR,
     remote_host: str = DEFAULT_REMOTE_HOST,
     remote_lean_bin: str = DEFAULT_REMOTE_LEAN_BIN,
-    remote_lean_script: str = DEFAULT_REMOTE_LEAN_SCRIPT,
     verify_lean_remote: bool = True,
     lean_scale: int = 10**12,
     sdp_tol: float = 1e-10,
@@ -597,7 +600,6 @@ def run_nv_oracle(
         verify_lean_remote=verify_lean_remote,
         remote_host=remote_host,
         remote_lean_bin=remote_lean_bin,
-        remote_lean_script=remote_lean_script,
     )
 
     scr_1e = _solve_single_state(
@@ -622,7 +624,6 @@ def run_nv_oracle(
         verify_lean_remote=verify_lean_remote,
         remote_host=remote_host,
         remote_lean_bin=remote_lean_bin,
-        remote_lean_script=remote_lean_script,
     )
 
     # Bare-integral sensitivity audit (unscreened g2e_bare_ha; no Lean export)
@@ -756,7 +757,7 @@ def run_nv_oracle(
         "out_dir": str(out_p),
         "remote_host": remote_host,
         "remote_lean_bin": remote_lean_bin,
-        "remote_lean_script": remote_lean_script,
+        "remote_lean_script": "lean_verifier/VerifySdpCert.lean",
         "verify_lean_remote": bool(verify_lean_remote),
         "lean_scale": str(lean_scale),
         "sdp_tol": float(sdp_tol),

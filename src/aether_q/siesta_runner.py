@@ -19,7 +19,7 @@ import scipy.linalg
 import sisl
 import yaml
 
-REPO_ROOT = Path("/Users/pseelma1/Desktop/Antigravity Repos/aether-q")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SIESTA_BIN = REPO_ROOT / ".conda-env" / "bin" / "siesta"
 DEFAULT_PSEUDO_PATH = REPO_ROOT / "data" / "pseudos" / "C.psml"
 DEFAULT_DATA_DIR = REPO_ROOT / "data" / "siesta_graphene"

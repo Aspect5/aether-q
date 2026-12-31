@@ -50,7 +50,8 @@ from aether_q.symbolic_v2rdm import (
 )
 
 SCHEMA_VERSION = "aether_q.v2rdm_cert.v1"
-LEAN_CERT_SCHEMA_VERSION = "aether_q.lean4_dual_cert.v1"
+LEAN_CERT_SCHEMA_VERSION = "aether_q.lean4_dual_cert.v2"
+LEAN_VERIFIER_PATH = Path(__file__).resolve().parents[2] / "lean_verifier" / "VerifySdpCert.lean"
 _D_BLOCK_NAMES = ("d1a", "d1b", "d2aa", "d2bb", "d2ab")
 _REQUIRED_META_KEYS = (
     "schema_version",
@@ -842,6 +843,22 @@ def _build_cholesky_gershgorin_witness(
     }
 
 
+def exact_hamiltonian_payload(h1e: np.ndarray, g2e_chem: np.ndarray) -> Dict[str, Any]:
+    """Integrals as exact integers over one denominator (floats are dyadic, so nothing is rounded).
+
+    The Lean verifier rebuilds the Hamiltonian from these and charges any rounding in ``c_int``
+    against the certified bound.
+    """
+    h = [Fraction(float(v)) for v in np.asarray(h1e, dtype=np.float64).ravel()]
+    g = [Fraction(float(v)) for v in np.asarray(g2e_chem, dtype=np.float64).ravel()]
+    den = math.lcm(*(v.denominator for v in h + g))
+    return {
+        "denominator": str(den),
+        "h1e_int": [str(int(v * den)) for v in h],
+        "g2e_chem_int": [str(int(v * den)) for v in g],
+    }
+
+
 def export_rationalized_lean_cert(
     cert_path: Union[str, Path],
     out_json_path: Union[str, Path],
@@ -1088,6 +1105,7 @@ def export_rationalized_lean_cert(
         "spin_s": cert["spin_s"],
         "q2": bool(cert["q2"]),
         "g2": bool(cert["g2"]),
+        "hamiltonian": exact_hamiltonian_payload(cert["h1e"], cert["g2e_chem"]),
         "n_rdm_vars": int(n_rdm),
         "n_hom_vars": int(n_hom),
         "m_hom_eq": int(m_hom),

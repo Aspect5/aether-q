@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import math
 import multiprocessing as mp
+import os
 import subprocess
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -46,6 +47,8 @@ from aether_q.sdp_certificate_verifier import (
     _rationalize_array_common_den,
     _unscaled_svec_factor,
     _upper_col_rc,
+    LEAN_VERIFIER_PATH,
+    exact_hamiltonian_payload,
 )
 from aether_q.symbolic_v2rdm import (
     SparseAffineBlock,
@@ -445,8 +448,27 @@ def _pack_cuts_for_worker(cuts: Sequence[CutSpec]) -> List[Tuple[Any, ...]]:
     ]
 
 
+def _greedy_score(c: CutSpec) -> Tuple[float, float]:
+    return (c.sum_neg_before, -c.min_eig_before)
+
+
+# The only source blocks the trained policy ever selects on the test set.
+COUPLED_T2_BLOCKS = ("t2_aa_b", "t2_bb_a")
+
+
+def _select_baseline_cut(method: str, pool: List[CutSpec], rng: np.random.Generator) -> CutSpec:
+    """Learning-free selection rules that the GRPO policy is compared with."""
+    if method == "Random-T12-Cuts":
+        return pool[int(rng.integers(0, len(pool)))]
+    if method == "Greedy-Spectral-T12":
+        return max(pool, key=_greedy_score)
+    if method == "Greedy-Coupled-T2":
+        return max([c for c in pool if c.source_block in COUPLED_T2_BLOCKS] or pool, key=_greedy_score)
+    raise ValueError(f"Unsupported baseline method: {method}")
+
+
 def _worker_run_trajectory(task: Tuple[Any, ...]) -> Dict[str, Any]:
-    """Run one complete deterministic cut trajectory (Random or Greedy) inside a worker."""
+    """Run one complete deterministic cut trajectory (random or greedy) inside a worker."""
     (
         inst,
         method,
@@ -497,12 +519,7 @@ def _worker_run_trajectory(task: Tuple[Any, ...]) -> Dict[str, Any]:
             prior_cuts=cuts if cuts else None,
             ortho_tol=DEFAULT_ORTHO_TOL,
         )
-        if method == "Random-T12-Cuts":
-            chosen_raw = pool[int(rng.integers(0, len(pool)))]
-        elif method == "Greedy-Spectral-T12":
-            chosen_raw = max(pool, key=lambda c: (c.sum_neg_before, -c.min_eig_before))
-        else:
-            raise ValueError(f"Unsupported worker method: {method}")
+        chosen_raw = _select_baseline_cut(method, pool, rng)
         _, ortho_err = verify_cut_orthonormality(
             chosen_raw.V, expected_rows=_WORKER_T12[chosen_raw.source_block].dim, tol=DEFAULT_ORTHO_TOL
         )
@@ -1076,7 +1093,7 @@ def evaluate_methods_on_test(
     random_eval_seed: int = 12345,
     pool_exec: Optional[ProcessPoolExecutor] = None,
 ) -> Dict[str, Any]:
-    """Benchmark DQG, Random-T12-Cuts, Greedy-Spectral-T12, GRPO-T12-Policy, and Dense-DQGT2."""
+    """Benchmark DQG, Random-T12-Cuts, Greedy-Spectral-T12, Greedy-Coupled-T2, GRPO-T12-Policy, and Dense-DQGT2."""
     t_ev0 = time.perf_counter()
     max_k = int(max(k_budgets))
 
@@ -1114,6 +1131,7 @@ def evaluate_methods_on_test(
             for method, rseed in (
                 ("Random-T12-Cuts", random_eval_seed + int(inst.seed)),
                 ("Greedy-Spectral-T12", 0),
+                ("Greedy-Coupled-T2", 0),
             ):
                 worker_tasks.append(
                     (
@@ -1138,11 +1156,7 @@ def evaluate_methods_on_test(
             baseline_trajs = []
             for wt in worker_tasks:
                 inst, method, _mk, _cw, _tl, rseed = wt[:6]
-                sel = (
-                    (lambda pool, _s, rng: pool[int(rng.integers(0, len(pool)))])
-                    if method == "Random-T12-Cuts"
-                    else (lambda pool, _s, _r: max(pool, key=lambda c: (c.sum_neg_before, -c.min_eig_before)))
-                )
+                sel = lambda pool, _s, rng, method=method: _select_baseline_cut(method, pool, rng)
                 tr = _run_cut_trajectory(
                     inst=inst, method=method, max_k=max_k, t12_blocks=t12_blocks,
                     trace_bounds=trace_bounds, selector=sel, rng_seed=rseed,
@@ -1270,6 +1284,7 @@ def evaluate_methods_on_test(
         by_method: Dict[str, List[Dict[str, Any]]] = {
             "Random-T12-Cuts": [],
             "Greedy-Spectral-T12": [],
+            "Greedy-Coupled-T2": [],
             "GRPO-T12-Policy": [],
         }
         for tr in baseline_trajs:
@@ -1350,12 +1365,15 @@ def evaluate_methods_on_test(
         g_m = summary_by_method_k["GRPO-T12-Policy"][str(k)]["mean_gap_recovery"]
         r_m = summary_by_method_k["Random-T12-Cuts"][str(k)]["mean_gap_recovery"]
         gr_m = summary_by_method_k["Greedy-Spectral-T12"][str(k)]["mean_gap_recovery"]
+        gc_m = summary_by_method_k["Greedy-Coupled-T2"][str(k)]["mean_gap_recovery"]
         grpo_vs_random[str(k)] = {
             "grpo": g_m,
             "random": r_m,
             "greedy_spectral": gr_m,
+            "greedy_coupled": gc_m,
             "grpo_minus_random": float(g_m - r_m),
             "grpo_minus_greedy": float(g_m - gr_m),
+            "grpo_minus_greedy_coupled": float(g_m - gc_m),
         }
     grpo_beats_random = all(
         grpo_vs_random[str(k)]["grpo"] > grpo_vs_random[str(k)]["random"]
@@ -1587,7 +1605,7 @@ def export_wedge2_lean_cert(
       - Dual multiplier is scaled by 1 / v_scale^2 so F_cut_int^*(Z2_cut) matches
         total_z_scale * F_cut^*(Z_cut) identically.
       - Residual is absorbed exactly into the five identity D-blocks (plus d1a/q1a for t=1)
-        so max|r_int| == 0 bit-for-bit, compatible UNMODIFIED with VerifySdpCert.lean.
+        so max|r_int| == 0 bit-for-bit, and writes V_int so VerifySdpCert.lean can rebuild each cut.
     """
     n_orb = int(cert["n_orb"])
     n_alpha = int(cert["n_alpha"])
@@ -1661,6 +1679,7 @@ def export_wedge2_lean_cert(
     t_int_base, t_den = _rationalize_array_common_den(np.asarray(t_float_base, dtype=np.float64))
     t_int_list: List[int] = list(t_int_base)
     block_z_div: Dict[str, int] = {nm: 1 for nm in base_names}
+    cut_bases: Dict[str, Dict[str, Any]] = {}
 
     for md in cuts_meta:
         bname = str(md["sdp_block_name"])
@@ -1686,6 +1705,10 @@ def export_wedge2_lean_cert(
             t12_hom_triplets[src_name], t12_blocks[src_name].dim, V_int
         )
         f_unscaled_parsed[bname] = cut_triplets
+        cut_bases[bname] = {
+            "source_block": src_name,
+            "V_int": [[str(int(v)) for v in row] for row in V_int],
+        }
         names.append(bname)
         dims.append(int(V_int.shape[1]))
         t_int_list.append(t_cut_int)
@@ -1832,6 +1855,8 @@ def export_wedge2_lean_cert(
         "q2": bool(cert["q2"]),
         "g2": bool(cert["g2"]),
         "n_cuts": len(cuts_meta),
+        "hamiltonian": exact_hamiltonian_payload(cert["h1e"], cert["g2e_chem"]),
+        "cut_bases": cut_bases,
         "n_rdm_vars": int(n_rdm),
         "n_hom_vars": int(n_hom),
         "m_hom_eq": int(m_hom),
@@ -1902,11 +1927,11 @@ def verify_lean_cert_remote(
     local_json_path: Union[str, Path],
     remote_host: str = "ubuntu@director-compute",
     remote_lean_bin: str = "/home/ubuntu/.elan/bin/lean",
-    remote_verifier_path: str = "/home/peteragent/agent-lab/programs/aether-q/lean_verifier/VerifySdpCert.lean",
 ) -> Dict[str, Any]:
-    """Copy rationalized Lean cert to remote /tmp, run Lean 4.37.1 live, and clean up."""
+    """Copy the cert and this repo's verifier to remote /tmp, run Lean 4.37.1 live, and clean up."""
     local_p = Path(local_json_path)
-    remote_tmp = f"/tmp/aether_q_p3t01_{local_p.name}"
+    remote_tmp = f"/tmp/aether_q_p3t01_{os.getpid()}_{local_p.name}"
+    remote_verifier_path = f"{remote_tmp}.lean"
     t0 = time.perf_counter()
     scp_res = subprocess.run(
         ["scp", "-o", "BatchMode=yes", "-q", str(local_p), f"{remote_host}:{remote_tmp}"],
@@ -1914,6 +1939,13 @@ def verify_lean_cert_remote(
         text=True,
         timeout=60,
     )
+    if scp_res.returncode == 0:
+        scp_res = subprocess.run(
+            ["scp", "-o", "BatchMode=yes", "-q", str(LEAN_VERIFIER_PATH), f"{remote_host}:{remote_verifier_path}"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
     if scp_res.returncode != 0:
         raise RuntimeError(f"scp failed: {scp_res.stderr}")
     try:
@@ -1926,7 +1958,7 @@ def verify_lean_cert_remote(
         )
     finally:
         subprocess.run(
-            ["ssh", "-o", "BatchMode=yes", remote_host, f"rm -f {remote_tmp}"],
+            ["ssh", "-o", "BatchMode=yes", remote_host, f"rm -f {remote_tmp} {remote_verifier_path}"],
             capture_output=True,
             text=True,
             timeout=30,

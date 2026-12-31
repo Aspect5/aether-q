@@ -1,0 +1,22 @@
+name: Lean certificates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy scipy pytest
+      - name: Install Lean 4.37.1
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Real certificates pass, forged ones are rejected
+        run: |
+          lean --version
+          AETHER_LEAN_BIN="$(which lean)" PYTHONPATH=src python -m pytest -v tests/test_lean_verifier.py

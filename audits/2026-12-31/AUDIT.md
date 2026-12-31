@@ -4,10 +4,12 @@ Audited commit: `6981e74`. Auditor: Claude (Opus 5.6), which did not write the a
 Scope: P2-T02b, P3-T01, P3-T02 and P4 in depth. Phase 0 and Phase 1 were only re-run through their tests.
 SIESTA, PySCF integrals, VMC training and GRPO training were not re-run.
 
+Findings describe `6981e74`. Three were fixed afterwards; see "Fixed since the audit".
+
 ## Verdict
 
 The code is real and the four exported lower bounds are correct. Three headline claims do not hold:
-the learned cutting-plane policy adds nothing over a one-line rule, dense T2 does not fail, and the
+the learned cutting-plane policy adds almost nothing over a one-line rule, dense T2 does not fail, and the
 "Lean verified" label covers less than it suggests. Not ready to present as a research result.
 
 | Claim | Finding | Status |
@@ -34,7 +36,16 @@ only `t2_spin_p` or `t2_spin_m`. Restricting that same greedy score to GRPO's tw
 | 8 | 0.9474 | 0.8915 | 0.9449 |
 
 The re-run greedy column reproduces the committed one. The rule was chosen after seeing GRPO's choices
-on these test seeds, so a fresh set of seeds is the fair confirmation. GRPO has one training seed, and
+on these test seeds, so it was repeated on 16 unused seeds, 300-315 (`fresh_seed_baseline.py`):
+
+| K | GRPO | Greedy, coupled blocks only | GRPO minus coupled (standard error) | GRPO / coupled wins |
+|---|---|---|---|---|
+| 1 | 0.5976 | 0.5976 | 0.0000 (0.0000) | 0 / 0 |
+| 2 | 0.7399 | 0.7447 | -0.0049 (0.0038) | 0 / 2 |
+| 4 | 0.8812 | 0.8796 | +0.0016 (0.0019) | 5 / 5 |
+| 8 | 0.9642 | 0.9620 | +0.0022 (0.0013) | 11 / 4 |
+
+GRPO has one training seed, and
 its reward uses the exact FCI energy, so it is not label-free.
 
 ### 2. Dense T2 was stopped by a 15 s limit (P3-T01)
@@ -48,7 +59,7 @@ It is an executable checker with no theorem. It trusts the Hamiltonian, constrai
 in the JSON. `forge_certificate.py` sets the trace bounds to zero and claims -1.1036 for a system whose
 exact energy is -2.1027; Lean 4.37.1 prints `STATUS: VERIFIED (PASS)`. The repo's Python verifier does
 check these inputs, in floating point. The five committed tamper tests do not cover this case.
-Fix: derive the constraints and trace bounds inside Lean from the integer Hamiltonian.
+Fixed; see below.
 
 ### 4. The exporter certifies a rounded Hamiltonian
 `_rationalize_array_common_den` rounds coefficients to 1e-6, moving matrix elements by up to 4.6e-6 Ha.
@@ -80,7 +91,7 @@ includes two such rows. The exported K=4 certificate is fine.
   SIESTA `.DM` files. With those tracked, 109 of 110 pass, but only on this Mac (next item).
 - `nv_bath.py:35` and `siesta_runner.py:22` hard-code `REPO_ROOT` to this Mac's folder. A clone therefore
   reads from, and its tests write to, the original folder; on another machine the paths do not exist.
-  Not fixed here. With both lines changed to `Path(__file__).resolve().parents[2]` in a scratch clone, one
+  Fixed since. With both lines changed to `Path(__file__).resolve().parents[2]` in a scratch clone, one
   more test failed because the NV `.EIG` and `.KP` files were also ignored. Those are now tracked, and
   the patched clone passes 109 of 110.
 - `.gitignore` also had `*.MD`, which hides every `.md` file on macOS. Fixed.
@@ -90,6 +101,21 @@ includes two such rows. The exported K=4 certificate is fine.
 - `pyproject.toml` omits jax, clarabel, pyscf, libsdp and optax.
 - `state/ledger.yaml` still says Phase 0 only, paused for PI sign-off before Phase 1. H-101 to H-401
   are still PENDING. Work continued through Phase 4 anyway.
+
+## Fixed since the audit
+- **Paths.** `REPO_ROOT` is now derived from the file location.
+- **Lean physics check.** `VerifySdpCert.lean` now rebuilds every operator from the integrals, electron
+  counts and spin in the file (Jordan-Wigner, exact integers). It rejects a certificate unless each
+  constraint, block entry and trace bound is what it claims to be. Rounding in `c` is charged against the
+  bound (finding 4). The four certificates were re-exported as schema v2 with the exact integrals and cut
+  matrices added; every other field is identical. All four pass. Seven forgeries that the old program
+  accepted are rejected (`tests/lean_forgeries.py`, `lean_v2_results.json`) and run in CI.
+- **Baseline.** `Greedy-Coupled-T2` is now one of the methods in the P3-T01 benchmark. The committed
+  `metrics.json` predates it and was not regenerated.
+
+Limits that remain: the checker is an executable program, not a Lean theorem. It proves a bound for the
+integrals in the file, not that those integrals describe a given material. It enumerates the electron
+sector, so it is capped at 6 orbitals; larger systems need a symbolic operator check instead.
 
 ## What was checked
 - Four certificates, from scratch, without importing `aether_q`: exact integer stationarity, rational
@@ -106,5 +132,7 @@ python audits/2026-12-31/check_certificates.py
 PYTHONPATH=src python audits/2026-12-31/ablate_cut_rules.py
 PYTHONPATH=src python audits/2026-12-31/dense_t2_longer.py
 PYTHONPATH=src python audits/2026-12-31/forge_certificate.py forged.json
-lean --run lean_verifier/VerifySdpCert.lean forged.json
+lean --run lean_verifier/VerifySdpCert.lean forged.json   # now rejected
+PYTHONPATH=src python audits/2026-12-31/fresh_seed_baseline.py
+PYTHONPATH=src python -m pytest tests/test_lean_verifier.py   # needs Lean 4.37.1
 ```
