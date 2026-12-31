@@ -5,7 +5,7 @@
   "rotated_geometry_eggbox_error": 0.00014462733585851595,
   "task_id": "P0-CLI",
   "phase": 0,
-  "git_sha": "7d3c2c37ad4bb2fa9c9e66ec0ced36da7b535d52",
+  "git_sha": "f9468765661ec592196031bac740cbb6756765f8",
   "all_gates_passed": true,
   "gates": {
     "G0_1_siesta_converged_and_pseudo_verified": true,
@@ -137,5 +137,5 @@
     "baseline_500Ry": 0.0,
     "e3_rot_shift_500Ry": 0.0
   },
-  "cli_wall_time_s": 1.429039040999669
+  "cli_wall_time_s": 1.446430999999393
 }

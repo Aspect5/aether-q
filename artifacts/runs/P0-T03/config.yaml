@@ -1,0 +1,20 @@
+task_id: P0-T03
+phase: 0
+parent_commit: f9468765661ec592196031bac740cbb6756765f8
+repo_root: /Users/pseelma1/Desktop/Antigravity Repos/aether-q
+siesta_bin: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/.conda-env/bin/siesta
+pseudo_path: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/C.psml
+data_dir: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/siesta_graphene
+live_scratch_mesh_cutoff_ry: 150.0
+rot_axis:
+- 0.2672612419124244
+- 0.5345224838248488
+- 0.8017837257372732
+rot_angle_rad: 0.73
+thresholds:
+  pd_dd_rot_max_err: 1.0e-08
+  pd_dd_sign_flip_min_err: 0.1
+  dirac_K_gap_eV: 0.001
+  overlap_invariance_rel_tol: 0.001
+  herm_tamper_noise_eV: 1.0e-08
+  shear_tamper_eps: 1.0e-06

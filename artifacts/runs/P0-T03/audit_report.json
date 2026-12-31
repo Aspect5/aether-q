@@ -1,0 +1,464 @@
+{
+  "task_id": "P0-T03",
+  "phase": 0,
+  "auditor": "redteam_auditor",
+  "git_sha": "f9468765661ec592196031bac740cbb6756765f8",
+  "parent_commit": "f9468765661ec592196031bac740cbb6756765f8",
+  "verdict": "PASS",
+  "all_attacks_present": true,
+  "n_attacks_passed": 5,
+  "n_attacks_total": 5,
+  "wall_time_s": 2.9536448749995543,
+  "attacks": {
+    "attack_1_anti_mock_and_live_siesta": {
+      "passed": true,
+      "ast_files_scanned": [
+        "__init__.py",
+        "cli.py",
+        "formal_checks.py",
+        "siesta_runner.py",
+        "wigner_d.py"
+      ],
+      "forbidden_imports": [],
+      "large_numeric_literals": [],
+      "synthetic_tb_calls": [
+        {
+          "file": "formal_checks.py",
+          "line": 349
+        }
+      ],
+      "synthetic_tb_guarded_by_isinstance": true,
+      "cli_check_algebraic_e3_arg": "b300['H_sym']",
+      "pseudo_sha256": "1eef0a7c0f0808ac968b43f3c744206f7ccda4af33313999b6c914552a9af7c6",
+      "pseudo_sha256_matches_manifest": true,
+      "run_pseudo_copies_verified": {
+        "baseline_300Ry": true,
+        "rot3d_300Ry": true,
+        "e3_rot_shift_300Ry": true,
+        "baseline_500Ry": true,
+        "e3_rot_shift_500Ry": true
+      },
+      "conda_siesta_meta": [
+        "siesta-5.4.2-nompi_h6c61976_1003.json"
+      ],
+      "siesta_out_header_note": "conda-forge siesta 5.4.2 binary leaves CMake placeholder #SIESTA_VERSION# in stdout header; verified via conda-meta",
+      "committed_runs": {
+        "baseline_300Ry": {
+          "scf_converged": true,
+          "scf_iterations": 18,
+          "total_energy_eV": -327.210994,
+          "fermi_level_eV": -4.137342,
+          "mesh_cutoff_used_Ry": 322.366,
+          "fft_mesh_dims": [
+            24,
+            24,
+            216
+          ],
+          "hsx_size_bytes": 243312
+        },
+        "rot3d_300Ry": {
+          "scf_converged": true,
+          "scf_iterations": 18,
+          "total_energy_eV": -327.210994,
+          "fermi_level_eV": -4.137342,
+          "mesh_cutoff_used_Ry": 322.366,
+          "fft_mesh_dims": [
+            24,
+            24,
+            216
+          ],
+          "hsx_size_bytes": 243312
+        },
+        "e3_rot_shift_300Ry": {
+          "scf_converged": true,
+          "scf_iterations": 18,
+          "total_energy_eV": -327.210832,
+          "fermi_level_eV": -4.137503,
+          "mesh_cutoff_used_Ry": 322.366,
+          "fft_mesh_dims": [
+            24,
+            24,
+            216
+          ],
+          "hsx_size_bytes": 243312
+        },
+        "baseline_500Ry": {
+          "scf_converged": true,
+          "scf_iterations": 18,
+          "total_energy_eV": -327.210944,
+          "fermi_level_eV": -4.137526,
+          "mesh_cutoff_used_Ry": 503.697,
+          "fft_mesh_dims": [
+            30,
+            30,
+            270
+          ],
+          "hsx_size_bytes": 243312
+        },
+        "e3_rot_shift_500Ry": {
+          "scf_converged": true,
+          "scf_iterations": 18,
+          "total_energy_eV": -327.21098,
+          "fermi_level_eV": -4.137522,
+          "mesh_cutoff_used_Ry": 503.697,
+          "fft_mesh_dims": [
+            30,
+            30,
+            270
+          ],
+          "hsx_size_bytes": 243312
+        }
+      },
+      "live_scratch_siesta": {
+        "mesh_cutoff_ry": 150.0,
+        "returncode": 0,
+        "scf_converged": true,
+        "scf_iterations": 18,
+        "total_energy_eV": -327.209894,
+        "fermi_level_eV": -4.1371,
+        "wall_time_s": 1.7085817500001212,
+        "hsx_size_bytes": 243312,
+        "n_orbitals": 26,
+        "electron_count_tr_dm_s": 7.999999999999997,
+        "overlap_min_eig": 3.8884661969087214e-05,
+        "abs_etot_diff_vs_300Ry_eV": 0.0011000000000080945
+      }
+    },
+    "attack_2_pd_dd_condon_shortley_sign": {
+      "passed": true,
+      "rot_axis": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ],
+      "rot_angle_rad": 0.73,
+      "cell_rot_max_err_ang": 3.552713678800501e-15,
+      "nonzero_triplet_pd": {
+        "count": 244,
+        "min_norm": 4.051875909388242e-06,
+        "max_norm": 0.6623476151646496,
+        "max_err": 9.020562075079397e-14,
+        "worst_triplet": [
+          -1,
+          0,
+          0
+        ],
+        "worst_shells": [
+          2,
+          5,
+          1,
+          21,
+          26,
+          2
+        ]
+      },
+      "nonzero_triplet_dd": {
+        "count": 76,
+        "min_norm": 1.1363616378208056e-05,
+        "max_norm": 0.6687151678686435,
+        "max_err": 5.858003526704181e-10,
+        "worst_triplet": [
+          -1,
+          0,
+          0
+        ],
+        "worst_shells": [
+          8,
+          13,
+          2,
+          21,
+          26,
+          2
+        ]
+      },
+      "all_triplet_pd": {
+        "count": 252,
+        "min_norm": 4.051875909388242e-06,
+        "max_norm": 0.6623476151646496,
+        "max_err": 9.020562075079397e-14,
+        "worst_triplet": [
+          -1,
+          0,
+          0
+        ],
+        "worst_shells": [
+          2,
+          5,
+          1,
+          21,
+          26,
+          2
+        ]
+      },
+      "all_triplet_dd": {
+        "count": 80,
+        "min_norm": 1.1363616378208056e-05,
+        "max_norm": 2.2360679759001854,
+        "max_err": 5.858003526704181e-10,
+        "worst_triplet": [
+          -1,
+          0,
+          0
+        ],
+        "worst_shells": [
+          8,
+          13,
+          2,
+          21,
+          26,
+          2
+        ]
+      },
+      "hamiltonian_nonzero_triplet_pd": {
+        "count": 292,
+        "min_norm": 4.072728869473588e-06,
+        "max_norm": 4.720011256943787,
+        "max_err": 6.087335302495944e-08,
+        "worst_triplet": [
+          -1,
+          0,
+          0
+        ],
+        "worst_shells": [
+          8,
+          13,
+          2,
+          15,
+          18,
+          1
+        ]
+      },
+      "hamiltonian_nonzero_triplet_dd": {
+        "count": 76,
+        "min_norm": 0.008684611278460805,
+        "max_norm": 8.26279010765305,
+        "max_err": 5.5783248020802034e-08,
+        "worst_triplet": [
+          1,
+          0,
+          0
+        ],
+        "worst_shells": [
+          8,
+          13,
+          2,
+          8,
+          13,
+          2
+        ]
+      },
+      "sign_flip_ablation": {
+        "flip_2px_pd_max_err": 0.6582178832487314,
+        "flip_3dxz_pd_max_err": 0.5794678025864339,
+        "flip_3dxz_dd_max_err": 0.4479859448067819,
+        "swap_2py_2px_pd_max_err": 0.4448472132859831
+      }
+    },
+    "attack_3_improper_o3_and_dirac_conditioning": {
+      "passed": true,
+      "parity_max_err": 1.7145478873749598e-15,
+      "parity_per_op": {
+        "inversion": {
+          "l=0": 0.0,
+          "l=1": 0.0,
+          "l=2": 0.0
+        },
+        "sigma_h": {
+          "l=0": 0.0,
+          "l=1": 8.572739436874801e-16,
+          "l=2": 1.7145478873749598e-15
+        },
+        "sigma_vx": {
+          "l=0": 0.0,
+          "l=1": 2.220446049250313e-16,
+          "l=2": 1.4848420264716613e-15
+        },
+        "sigma_vy": {
+          "l=0": 0.0,
+          "l=1": 2.220446049250313e-16,
+          "l=2": 1.4914808096388257e-15
+        }
+      },
+      "random_improper_o3_max_err": 1.942890293094024e-13,
+      "realspace_o3_symmetries": {
+        "sigma_h_h_err_eV": 4.560589298734764e-11,
+        "sigma_h_s_err": 1.3322676295501878e-15,
+        "inversion_h_err_eV": 4.956310917236806e-10,
+        "inversion_s_err": 2.1510571102112408e-16,
+        "sigma_vx_h_err_300Ry_eV": 7.307126647403318e-05,
+        "sigma_vx_s_err_300Ry": 1.3322676295501878e-15,
+        "sigma_vx_h_err_500Ry_eV": 2.4060602120300834e-05,
+        "sigma_vx_s_err_500Ry": 1.3322676295501878e-15
+      },
+      "algebraic_e3_check_passed": true,
+      "algebraic_e3_max_error": 5.783344603026964e-12,
+      "algebraic_e3_eig_raw_max_err_eV": 1.3145040611561853e-09,
+      "conditioning": {
+        "Gamma": {
+          "s_min": 0.0002122818836644725,
+          "s_max": 5.521882223500766,
+          "cond": 26012.027631281606,
+          "e4_eV": -3.129511081514664,
+          "e5_eV": 8.37713773392992,
+          "gap_e4_e5_eV": 11.506648815444585,
+          "sisl_eigh_diff_eV": 9.350742402602918e-12,
+          "sisl_eigh_occ_diff_eV": 7.194245199571014e-14
+        },
+        "M": {
+          "s_min": 0.00011168742798025672,
+          "s_max": 5.350858983971776,
+          "cond": 47909.23276447606,
+          "e4_eV": -2.3725484690658867,
+          "e5_eV": 1.7337621043935745,
+          "gap_e4_e5_eV": 4.106310573459461,
+          "sisl_eigh_diff_eV": 1.0442136044730432e-10,
+          "sisl_eigh_occ_diff_eV": 7.105427357601002e-14
+        },
+        "K": {
+          "s_min": 3.8884661969087214e-05,
+          "s_max": 5.529689578419797,
+          "cond": 142207.4745774009,
+          "e4_eV": -2.570370448199417e-06,
+          "e5_eV": 2.5706549321826137e-06,
+          "gap_e4_e5_eV": 5.141025380382031e-06,
+          "sisl_eigh_diff_eV": 1.2164491636212915e-10,
+          "sisl_eigh_occ_diff_eV": 6.734948106076064e-14
+        },
+        "Kprime": {
+          "s_min": 3.888466196994988e-05,
+          "s_max": 5.529689578419799,
+          "cond": 142207.474574246,
+          "e4_eV": -2.5703704281269854e-06,
+          "e5_eV": 2.570654945066614e-06,
+          "gap_e4_e5_eV": 5.1410253731935996e-06,
+          "sisl_eigh_diff_eV": 1.0675194062059745e-10,
+          "sisl_eigh_occ_diff_eV": 3.197442310920451e-14
+        }
+      }
+    },
+    "attack_4_eggbox_physicality_and_monotonicity": {
+      "passed": true,
+      "rot3d_300Ry": {
+        "overlap_rot_max_abs_err": 7.36340988183315e-10,
+        "overlap_rot_fro_err": 3.499554817359156e-09,
+        "hamiltonian_eggbox_max_abs_err_eV": 3.1526788291103003e-07,
+        "hamiltonian_eggbox_fro_err_eV": 1.59363763744821e-06,
+        "total_energy_eggbox_diff_eV": 0.0,
+        "band_eigenvalue_max_diff_near_Ef_meV": 0.00045431958284325447,
+        "det_R": 1.0,
+        "n_triplets_union": 27,
+        "n_triplets_common": 27,
+        "n_triplets_only_0": 0,
+        "n_triplets_only_rot": 0,
+        "sc_off_index_order_matched": true,
+        "fermi_shift_applied": true,
+        "e_fermi_diff_eV": 0.0,
+        "band_window_eV": 3.0,
+        "n_kpts_band": 120,
+        "n_states_in_window": 209
+      },
+      "rot_shift_300Ry": {
+        "overlap_rot_max_abs_err": 7.363412379834955e-10,
+        "overlap_rot_fro_err": 3.499554729788739e-09,
+        "hamiltonian_eggbox_max_abs_err_eV": 0.00014462733585851595,
+        "hamiltonian_eggbox_fro_err_eV": 0.0015293912349407962,
+        "total_energy_eggbox_diff_eV": 0.00016200000004573667,
+        "band_eigenvalue_max_diff_near_Ef_meV": 0.22612024551804666,
+        "det_R": 1.0,
+        "n_triplets_union": 27,
+        "n_triplets_common": 27,
+        "n_triplets_only_0": 0,
+        "n_triplets_only_rot": 0,
+        "sc_off_index_order_matched": true,
+        "fermi_shift_applied": true,
+        "e_fermi_diff_eV": 0.00016099999999941161,
+        "band_window_eV": 3.0,
+        "n_kpts_band": 120,
+        "n_states_in_window": 209
+      },
+      "rot_shift_500Ry": {
+        "overlap_rot_max_abs_err": 7.363412379834955e-10,
+        "overlap_rot_fro_err": 3.499554729788739e-09,
+        "hamiltonian_eggbox_max_abs_err_eV": 7.063382285754649e-05,
+        "hamiltonian_eggbox_fro_err_eV": 0.0006718323570596396,
+        "total_energy_eggbox_diff_eV": 3.6000000022795575e-05,
+        "band_eigenvalue_max_diff_near_Ef_meV": 0.07747330559126908,
+        "det_R": 1.0,
+        "n_triplets_union": 27,
+        "n_triplets_common": 27,
+        "n_triplets_only_0": 0,
+        "n_triplets_only_rot": 0,
+        "sc_off_index_order_matched": true,
+        "fermi_shift_applied": true,
+        "e_fermi_diff_eV": 4.000000000559112e-06,
+        "band_window_eV": 3.0,
+        "n_kpts_band": 120,
+        "n_states_in_window": 209
+      },
+      "overlap_rel_diff_under_shift": 3.3924524717408707e-07,
+      "overlap_rel_diff_300_vs_500Ry": 0.0,
+      "strict_drops_300_to_500Ry": {
+        "h_max_abs_err_eV": true,
+        "h_fro_err_eV": true,
+        "band_near_Ef_meV": true,
+        "total_energy_diff_eV": true,
+        "fermi_diff_eV": true
+      },
+      "fft_mesh_300Ry": [
+        24,
+        24,
+        216
+      ],
+      "fft_mesh_500Ry": [
+        30,
+        30,
+        270
+      ]
+    },
+    "attack_5_gate_tamper_rejection": {
+      "passed": true,
+      "all_tampers_rejected": true,
+      "tamper_a1_onsite_anti_herm": {
+        "realspace_passed": false,
+        "realspace_err_eV": 2.000000165480742e-08,
+        "bloch_passed": false,
+        "bloch_err_eV": 2.000000343116426e-08
+      },
+      "tamper_a2_supercell_anti_herm": {
+        "realspace_passed": false,
+        "realspace_err_eV": 2.0000000100495186e-08,
+        "bloch_passed": false,
+        "bloch_err_eV": 2.0000006983877938e-08
+      },
+      "tamper_b1_S_negative_diag": {
+        "passed": false,
+        "min_eig": -1.7073057271101537
+      },
+      "tamper_b2_S_subtle_K_negative": {
+        "gamma_only_passed": true,
+        "gamma_only_min_eig": 0.00016234716127747995,
+        "with_K_passed": false,
+        "with_K_min_eig": -1.1115338030558192e-05,
+        "with_K_min_eig_kpt": [
+          0.3333333333333333,
+          0.6666666666666666,
+          0.0
+        ]
+      },
+      "tamper_b3_S_non_hermitian": {
+        "passed": false,
+        "s_herm_max_abs_err": 1.9999999989472883e-07
+      },
+      "tamper_c_non_orthogonal_R_rejections": {
+        "shear_1e-6:validate_orthogonal_matrix": true,
+        "shear_1e-6:wigner_d_real": true,
+        "shear_1e-6:D_from_geometry": true,
+        "shear_1e-6:compare_rotated_siesta_runs": true,
+        "scaled_det_1e-6:validate_orthogonal_matrix": true,
+        "scaled_det_1e-6:wigner_d_real": true,
+        "scaled_det_1e-6:D_from_geometry": true,
+        "scaled_det_1e-6:compare_rotated_siesta_runs": true
+      }
+    }
+  }
+}

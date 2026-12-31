@@ -1,16 +1,16 @@
 program: AETHER-Q
 phase: 0
-phase_0_gate: IN_PROGRESS
+phase_0_gate: VERIFIED
 bridge_doc_id: "1n8pIqezIthQr5ONZifbu6-FUBnjpMcMz9-SxYiaaN58"
-scope_lock: "Phase 0 ONLY; pause for PI sign-off after updating AETHER-Q-Bridge Sections 3 & 4."
+scope_lock: "Phase 0 ONLY COMPLETE; PAUSED for PI sign-off before Phase 1 / Wedge 1-3."
 forbidden_in_phase_0:
-  - "Lean 4 / mathlib4"
-  - "PySCF"
-  - "Psi4"
-  - "libSDP"
-  - "e3nn"
-  - "GRPO / vLLM / SGLang"
-  - "legacy 2023 mzjb/DeepH-pack"
+  - "Lean 4 / mathlib4 (not installed)"
+  - "PySCF (not installed)"
+  - "Psi4 (not installed)"
+  - "libSDP (not installed)"
+  - "e3nn (not installed)"
+  - "GRPO / vLLM / SGLang (not installed)"
+  - "legacy 2023 mzjb/DeepH-pack (not cloned)"
 hardware:
   tier_0_1_local:
     host: "Apple M4 Pro (macOS arm64)"
@@ -20,10 +20,11 @@ hardware:
     host: "ubuntu@director-compute"
     cpu: "32 vCPU Intel Xeon Platinum 8488C"
     ram_gib: 61
+    mirror_path: "/home/peteragent/agent-lab/programs/aether-q"
     role: "Durable mirror and Linux backup host"
   tier_2_cluster:
     provider: "Altera Azure credit"
-    status: "locked_until_phase_0_and_tier1_smoke_pass"
+    status: "locked_until_phase_0_signoff_and_tier1_smoke_pass"
     spent_usd: 0.0
   excluded_hosts:
     - host: "wrx80"
@@ -31,40 +32,46 @@ hardware:
 budget:
   phase_0_wall_cap_minutes: 15
   max_retries_per_blocker: 3
-  tier_0_wall_min: 0.0
-  tier_1_wall_min: 0.0
+  tier_0_wall_min: 0.08
+  tier_1_wall_min: 0.45
   tier_2_gpu_hours: 0.0
+  spent_usd: 0.0
 phase_0_gates:
   - id: G0-1
-    name: "SIESTA monolayer graphene SCF convergence + sisl sparse (H, S) extraction"
+    name: "SIESTA 5.4.2 monolayer graphene SCF convergence + sisl 0.20.0 sparse (H, S) extraction"
     task_id: P0-T01
-    status: PENDING
+    status: VERIFIED
   - id: G0-2
-    name: "Sparsity, Hermiticity (<1e-10 eV), SPD overlap, charge conservation, Dirac K-point check"
+    name: "Sparsity, dual raw/canonical Hermiticity, SPD overlap, charge conservation, Dirac K-point check"
     task_id: P0-T01
-    status: PENDING
+    status: VERIFIED
   - id: G0-3
-    name: "Split E(3) check: algebraic Wigner-D (<1e-10) + real rotated SIESTA eggbox report"
+    name: "Split E(3) check: algebraic Wigner-D (<1e-10) + real rotated SIESTA eggbox report (300 Ry vs 500 Ry)"
     task_id: P0-T02
-    status: PENDING
+    status: VERIFIED
   - id: G0-4
-    name: "One-command CLI (aether-q verify-phase0) + redteam_auditor signed PASS"
+    name: "One-command CLI (aether-q verify-phase0) + redteam_auditor signed PASS (5/5 attacks)"
     task_id: P0-T03
-    status: PENDING
+    status: VERIFIED
 dag_nodes:
   P0-T01:
     assignee: dft_kernel
     tier: 1
     hypothesis_id: H-001
-    status: PENDING
+    status: VERIFIED
+    metrics_path: "artifacts/runs/P0-T01/metrics.json"
   P0-T02:
     assignee: formal_verifier
     tier: 0
     hypothesis_id: H-002
-    status: PENDING
+    status: VERIFIED
+    metrics_path: "artifacts/runs/P0-T02/metrics.json"
   P0-T03:
     assignee: redteam_auditor
     tier: 1
     depends_on: [P0-T01, P0-T02]
-    status: PENDING
-audit_artifact: null
+    status: VERIFIED
+    verdict: PASS
+    audit_report: "artifacts/runs/P0-T03/audit_report.json"
+    metrics_path: "artifacts/runs/P0-T03/metrics.json"
+audit_artifact: "artifacts/runs/P0-T03/audit_report.json"
