@@ -1,0 +1,44 @@
+task_id: P4-T01b
+hypothesis_id: H-401
+bundle_path: artifacts/runs/P4-T01a/nv_active_space.npz
+out_dir: artifacts/runs/P4-T01b
+remote_host: ubuntu@director-compute
+remote_lean_bin: /home/ubuntu/.elan/bin/lean
+remote_lean_script: /home/peteragent/agent-lab/programs/aether-q/lean_verifier/VerifySdpCert.lean
+verify_lean_remote: true
+lean_scale: '1000000000000'
+sdp_tol: 1.0e-10
+sdp_max_iter: 300
+stationarity_tol: 1.0e-07
+vmc_cfg:
+  optimizer: sr
+  jastrow_hidden:
+  - 16
+  backflow_hidden:
+  - 16
+  n_epochs: 100
+  lr: 0.3
+  diag_shift: 0.05
+  min_diag_shift: 0.001
+  max_step_norm: 0.5
+  n_chains: 128
+  n_steps: 4
+  burn_in_sweeps: 12
+  thin_sweeps: 2
+  eval_n_chains: 128
+  eval_n_steps: 64
+  eval_burn_in_sweeps: 30
+  eval_thin_sweeps: 2
+seeds:
+  screened_3A2:
+    train_seed: 40101
+    eval_seed: 40201
+  screened_1E:
+    train_seed: 40102
+    eval_seed: 40202
+  bare_triplet_gs:
+    train_seed: 40301
+    eval_seed: 40401
+  bare_singlet_1E:
+    train_seed: 40302
+    eval_seed: 40402

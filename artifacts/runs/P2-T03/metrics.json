@@ -1,0 +1,70 @@
+{
+  "task_id": "P2-T03",
+  "hypothesis_id": "H-201",
+  "git_sha": "9dd08d994384f56e559d085afb7c93322949cb8e",
+  "solver_free_verified": true,
+  "pytest_passed": 9,
+  "pytest_failed": 0,
+  "pytest_duration_s": 0.94,
+  "source_cert": "artifacts/runs/P2-T01/hubbard4_s0_cert.json",
+  "c_match_err": 0.0,
+  "b_match_err": 0.0,
+  "A_match_err": 0.0,
+  "trace_bound_match_err": 0.0,
+  "max_stationarity_err": 9.189121685793111e-11,
+  "dual_stationarity_l2": 5.557202347817024e-10,
+  "recon_stationarity_err": 2.683421193583335e-12,
+  "t_absorbed": true,
+  "delta_t_unabsorbed": 0.0,
+  "min_dual_eig_solver": 3.0515039062721524e-10,
+  "min_dual_eig_recon": 3.0515039062721524e-10,
+  "neg_dual_penalty_recon": 0.0,
+  "E_dual_recon": -2.1035990066963706,
+  "E_certified_recon": -2.1035990066963706,
+  "E_cert_saved_diff": 0.0,
+  "E_fci_ref": -2.102748483462067,
+  "gap_to_fci_ha": 0.0008505232343036795,
+  "strict_le_fci": true,
+  "cert_lower_bound_valid": true,
+  "all_tampers_caught": true,
+  "tamper_checks": {
+    "perturb_y": {
+      "caught": true,
+      "strict_le_fci": true
+    },
+    "flip_z_g2_spin": {
+      "caught": true,
+      "strict_le_fci": true
+    },
+    "corrupt_c": {
+      "caught": true
+    },
+    "corrupt_b": {
+      "caught": true
+    },
+    "corrupt_A": {
+      "caught": true
+    },
+    "corrupt_trace_bounds": {
+      "caught": true
+    },
+    "corrupt_E_certified": {
+      "caught": true
+    },
+    "inject_nan_y": {
+      "caught": true
+    }
+  },
+  "lean_export": {
+    "out_json_path": "artifacts/runs/P2-T03/hubbard4_s0_lean_cert.json",
+    "file_size_bytes": 448872,
+    "effective_scale": 1000000000000,
+    "max_int_stationarity_residual": 0,
+    "all_blocks_strictly_psd": true,
+    "all_ldlt_verified": true,
+    "E_certified_float": -2.103599006698,
+    "E_certified_diff_vs_float_cert": 1.6293633109398797e-12,
+    "max_shift_int": 0,
+    "all_cholesky_gershgorin_verified": true
+  }
+}

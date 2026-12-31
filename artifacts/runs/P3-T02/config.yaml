@@ -1,0 +1,27 @@
+task_id: P3-T02
+phase: 3
+hypothesis_id: H-301
+assignee: formal_verifier
+compute_tier: 0
+parent_commit: 9dd08d994384f56e559d085afb7c93322949cb8e
+remote_host: ubuntu@director-compute
+remote_lean_bin: /home/ubuntu/.elan/bin/lean
+lean_version: "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)"
+verifier_path: lean_verifier/VerifySdpCert.lean
+verifier_stdlib_only: true
+mathlib_used: false
+float_arithmetic_used: false
+input_cert: artifacts/runs/P2-T03/hubbard4_s0_lean_cert.json
+invariants_checked:
+  - schema_and_index_bounds
+  - exact_int_dual_stationarity_zero_all_rdm_and_t_coords
+  - exact_int_z2_symmetry
+  - exact_int_cholesky_gershgorin_psd_all_blocks
+  - exact_rat_ldlt_psd_all_blocks
+  - exact_rat_lower_bound_and_shift_penalty
+tamper_tests:
+  - perturb_y_int_0_plus_1
+  - perturb_z2_g2_spin_0_0_minus_1
+  - corrupt_cholesky_L_d1a_0_0_plus_1000
+  - corrupt_E_certified_rat_num_plus_1
+  - negative_shift_int_d1a_minus_1

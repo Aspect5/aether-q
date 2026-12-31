@@ -1,0 +1,355 @@
+{
+  "task_id": "P4-T01a",
+  "hypothesis_id": "H-401",
+  "parent_commit": "9dd08d994384f56e559d085afb7c93322949cb8e",
+  "pseudopotential_checks": {
+    "C.psml": {
+      "path": "/Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/C.psml",
+      "sha256": "1eef0a7c0f0808ac968b43f3c744206f7ccda4af33313999b6c914552a9af7c6",
+      "verified": true
+    },
+    "N.psml": {
+      "path": "/Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/N.psml",
+      "sha256": "691c380a778fb6234028c994766364d998a14371860b7e9c855be773158ef43f",
+      "verified": true
+    }
+  },
+  "siesta_nv_scf_converged": true,
+  "siesta_job_completed": true,
+  "siesta_scf_iterations": 16,
+  "siesta_last_dmax": 2.653e-07,
+  "siesta_total_energy_eV": -2569.631049,
+  "siesta_fermi_level_eV": -2.71375286,
+  "siesta_fft_mesh_dims": [
+    40,
+    40,
+    40
+  ],
+  "siesta_mesh_cutoff_used_Ry": 260.662,
+  "n_atoms": 15,
+  "n_orbitals": 195,
+  "tr_dm_s_real": 61.9999999999996,
+  "electron_count_abs_err": 3.979039320256561e-13,
+  "h_sym_herm_err_eV": 0.0,
+  "s_sym_herm_err": 0.0,
+  "h_raw_herm_err_eV": 1.6943978220496092e-08,
+  "s_raw_herm_err": 1.7326123868954824e-09,
+  "s_min_eig_gamma": 7.113701702936518e-05,
+  "s_max_eig_gamma": 6.148676726720363,
+  "s_cond_gamma": 86434.27829117722,
+  "kgrid_info": {
+    "n_kpoints": 8,
+    "gamma_eig_max_diff_eV": 1.832158412184981e-05,
+    "band29_vbm_gamma_eV": -3.4919812699999997,
+    "band30_a1p_gamma_eV": -0.2163860999999998,
+    "band31_e_gamma_eV": 1.23568518,
+    "band32_e_gamma_eV": 1.23568518,
+    "band34_cbm_gamma_eV": 2.897954714,
+    "host_gap_gamma_eV": 6.389935983999999
+  },
+  "orbital_labels": [
+    "a1_N",
+    "a1_C",
+    "ex",
+    "ey"
+  ],
+  "h1e_nv_eV": [
+    [
+      -4.0995511378446885,
+      -2.0730722724066477,
+      7.632877727801356e-11,
+      -4.142026471980308e-11
+    ],
+    [
+      -2.0730722724066477,
+      -5.698949469519849,
+      -5.4021795788677476e-09,
+      -2.975197476723517e-11
+    ],
+    [
+      7.632877727801356e-11,
+      -5.4021795788677476e-09,
+      -0.9807705577031139,
+      -3.808959609651567e-09
+    ],
+    [
+      -4.142026471980308e-11,
+      -2.975197476723517e-11,
+      -3.808959609651567e-09,
+      -0.9807705569118416
+    ]
+  ],
+  "h1e_nv_ha": [
+    [
+      -0.15065572554022746,
+      -0.07618400083208911,
+      2.8050308274635348e-12,
+      -1.5221666527889592e-12
+    ],
+    [
+      -0.07618400083208911,
+      -0.209432530118163,
+      -1.9852643779455505e-10,
+      -1.0933649060830833e-12
+    ],
+    [
+      2.8050308274635348e-12,
+      -1.9852643779455505e-10,
+      -0.03604265320542856,
+      -1.399766838491425e-10
+    ],
+    [
+      -1.5221666527889592e-12,
+      -1.0933649060830833e-12,
+      -1.399766838491425e-10,
+      -0.03604265317634984
+    ]
+  ],
+  "h1e_evals_eV": [
+    -7.121219565949995,
+    -2.6772810414145423,
+    -0.9807705611369295,
+    -0.9807705534780258
+  ],
+  "nv_c3v_e_splitting_eV": 7.912723809511135e-10,
+  "nv_c3v_a1_e_coupling_eV": 5.4021795788677476e-09,
+  "nv_c3v_ex_ey_coupling_eV": 3.808959609651567e-09,
+  "host_vbm_gamma_eV": -3.4919812679932662,
+  "host_cbm_gamma_eV": 2.8979547155800796,
+  "host_gap_gamma_eV": 6.389935983573346,
+  "e_level_avg_eV": -0.9807705573074778,
+  "e_level_inside_gap": true,
+  "a1p_level_inside_gap": true,
+  "defect_band18_eV": -8.105351859352428,
+  "defect_band18_sp3_weight": 0.7949793247636328,
+  "defect_band30_eV": -0.21638609858023078,
+  "defect_band30_sp3_weight": 0.6004027328400583,
+  "defect_band31_eV": 1.235685180034925,
+  "defect_band31_sp3_weight": 0.6346084918153075,
+  "defect_band32_eV": 1.2356851853634,
+  "defect_band32_sp3_weight": 0.6346084917705148,
+  "projection_diag": {
+    "zetas": [
+      1,
+      2
+    ],
+    "u_vac": [
+      [
+        -0.5773502691896257,
+        -0.5773502691896257,
+        -0.5773502691896257
+      ],
+      [
+        -0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      [
+        0.5773502691896257,
+        -0.5773502691896258,
+        0.5773502691896258
+      ],
+      [
+        0.5773502691896257,
+        0.5773502691896258,
+        -0.5773502691896258
+      ]
+    ],
+    "detected_sisl_p_signs": {
+      "atom_0_N": {
+        "x": -1.0,
+        "y": -1.0,
+        "z": 1.0
+      },
+      "atom_1_C": {
+        "x": -1.0,
+        "y": -1.0,
+        "z": 1.0
+      },
+      "atom_2_C": {
+        "x": -1.0,
+        "y": -1.0,
+        "z": 1.0
+      },
+      "atom_3_C": {
+        "x": -1.0,
+        "y": -1.0,
+        "z": 1.0
+      }
+    },
+    "raw_overlap_matrix": [
+      [
+        0.9999999999999998,
+        0.08070955132404865,
+        0.08070955133661585,
+        0.08070955134055169
+      ],
+      [
+        0.08070955132404867,
+        1.0,
+        0.1200537415890669,
+        0.12005374152606045
+      ],
+      [
+        0.08070955133661585,
+        0.12005374158906691,
+        0.9999999999999999,
+        0.12005374157257982
+      ],
+      [
+        0.08070955134055167,
+        0.12005374152606042,
+        0.12005374157257982,
+        0.9999999999999999
+      ]
+    ],
+    "raw_overlap_eigs": [
+      0.8799462583997012,
+      0.8799462584751595,
+      0.9357849273463472,
+      1.3043225557787896
+    ],
+    "salc_orthonormality_err": 3.3306690738754696e-15,
+    "n_hybrid_psi_toward_vac_0p6ang": 1.0526777474751823,
+    "n_hybrid_psi_away_vac_0p6ang": -0.47593694397063663
+  },
+  "pyscf_nc3h12": {
+    "rohf_converged": true,
+    "rohf_energy_ha": -172.379099956794,
+    "n_ao": 32,
+    "n_elec_cluster": 38,
+    "nelec_alpha_beta": [
+      20,
+      18
+    ],
+    "basis": "sto-3g",
+    "eps_inf": 5.7,
+    "d_ch_ang": 1.09,
+    "d_nh_ang": 1.01,
+    "rohf_mo_16_19_ha": [
+      -0.1450866622189193,
+      0.05296029674242764,
+      0.3149545457625098,
+      0.314954545762514
+    ],
+    "rohf_e_degen_err_ha": 4.218847493575595e-15,
+    "raw_overlap_eigs": [
+      0.8799020413883396,
+      0.8799020413883396,
+      0.9265152222449767,
+      1.3136806949783448
+    ],
+    "salc_orthonormality_err": 8.881784197001252e-16,
+    "salc_occ_mo_weights": [
+      0.9912269984099483,
+      0.9941508607604028,
+      0.9914835446322661,
+      0.9914835446322667
+    ],
+    "g2e_8fold_sym_err_ha": 1.6653345369377348e-16,
+    "g2e_c3v_u_ee_err_ha": 6.661338147750939e-16,
+    "g2e_c3v_u_ne_err_ha": 2.220446049250313e-16,
+    "g2e_c3v_u_ce_err_ha": 3.3306690738754696e-16,
+    "g2e_bare_diag_ha": [
+      0.8625298870884678,
+      0.44133546301947457,
+      0.5268930313396065,
+      0.5268930313396072
+    ],
+    "g2e_screened_diag_eV": [
+      4.117655071275914,
+      2.106903464609627,
+      2.5153490852809637,
+      2.515349085280967
+    ],
+    "k_ex_ey_bare_ha": 0.08501015225159363,
+    "k_ex_ey_screened_eV": 0.4058322960962036,
+    "k_a1c_ex_screened_eV": 0.7620628579581652,
+    "proj_4mo_singular_values": [
+      0.9692311687217218,
+      0.9692311687217213,
+      0.94158805528372,
+      0.9109642784948386
+    ],
+    "g2e_proj_diag_bare_ha": [
+      0.7389004011965903,
+      0.38908686934298037,
+      0.49861358066905453,
+      0.49861358066905437
+    ],
+    "g2e_proj_k_ex_ey_screened_eV": 0.3794001703615941
+  },
+  "fci_vertical_gap_1E_minus_3A2_eV": 0.48234437066727737,
+  "fci_screened": {
+    "e_3A2_ha": 0.12119918796305096,
+    "e_1E_ha": 0.13892501664031628,
+    "e_1A1_ha": 0.17435245143646533,
+    "e_3E_ha": 0.1721534232146304,
+    "s2_3A2": 2.0,
+    "s2_1E": [
+      9.860761315262648e-30,
+      6.162975822039155e-30
+    ],
+    "s2_1A1": 5.584703800657221e-28,
+    "fci_vertical_gap_1E_minus_3A2_eV": 0.48234437066727737,
+    "fci_vertical_gap_1A1_minus_3A2_eV": 1.446373982609844,
+    "fci_vertical_gap_1A1_minus_1E_eV": 0.9640296119425668,
+    "fci_vertical_gap_3E_minus_3A2_eV": 1.3865353762996655,
+    "fci_1E_degeneracy_err_eV": 4.434792897949687e-09,
+    "fci_3E_degeneracy_err_eV": 7.65890604122922e-09,
+    "fci_sz0_triplet_match_err_eV": 9.440846106957557e-15,
+    "triplet_roots_rel_eV": [
+      0.0,
+      1.3865353762996655,
+      1.3865353839585717,
+      5.966654931631103,
+      5.966654939290011
+    ],
+    "sz0_roots_rel_eV": [
+      {
+        "rel_eV": 9.440846106957557e-15,
+        "s2": 2.0
+      },
+      {
+        "rel_eV": 0.48234437066727737,
+        "s2": 9.860761315262648e-30
+      },
+      {
+        "rel_eV": 0.48234437510207023,
+        "s2": 6.162975822039155e-30
+      },
+      {
+        "rel_eV": 1.3865353762996588,
+        "s2": 1.9999999999999996
+      },
+      {
+        "rel_eV": 1.386535383958568,
+        "s2": 2.000000000000001
+      },
+      {
+        "rel_eV": 1.446373982609844,
+        "s2": 5.584703800657221e-28
+      },
+      {
+        "rel_eV": 1.9378033790436398,
+        "s2": 2.7610131682735413e-30
+      },
+      {
+        "rel_eV": 1.9378033883411503,
+        "s2": 1.1142660286246792e-29
+      }
+    ]
+  },
+  "fci_bare_sensitivity": {
+    "fci_vertical_gap_1E_minus_3A2_eV": 0.08902496233195548,
+    "fci_vertical_gap_1A1_minus_3A2_eV": 2.2058808546137665,
+    "fci_vertical_gap_3E_minus_3A2_eV": 7.65892190185068e-09
+  },
+  "fci_4mo_proj_screened_sensitivity": {
+    "fci_vertical_gap_1E_minus_3A2_eV": 0.5024793756342929,
+    "fci_vertical_gap_1A1_minus_3A2_eV": 1.390354953662843,
+    "fci_vertical_gap_3E_minus_3A2_eV": 1.7147613190971494
+  },
+  "double_counting_note": "h1e_nv is projected directly from real spin-restricted SIESTA 5.4.2 PBE-DZP Gamma-point H_sym (without explicit double-counting subtraction V_dc), while g2e_screened = g2e_bare / eps_inf uses ab initio PySCF sto-3g NC3H12- integrals screened by diamond's experimental optical dielectric constant eps_inf = 5.7. This omits a DFT-to-CI double-counting term V_dc (e.g., FLL or active-space Hartree-XC subtraction), which can shift the diagonal a1-e splitting; however, the 3A2 -> 1E spin-flip gap is governed primarily by the ex-ey exchange integral K_{ex,ey}. Unscreened g2e_bare_ha is preserved alongside g2e_screened_ha for sensitivity checks.",
+  "active_space_npz": "/Users/pseelma1/Desktop/Antigravity Repos/aether-q/artifacts/runs/P4-T01a/nv_active_space.npz"
+}

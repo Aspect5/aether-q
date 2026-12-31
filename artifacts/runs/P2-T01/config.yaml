@@ -1,0 +1,38 @@
+task_id: P2-T01
+phase: 2
+hypothesis_id: H-201
+max_active_orbitals: 24
+clarabel:
+  tol_gap_abs: 1.0e-09
+  tol_gap_rel: 1.0e-09
+  tol_feas: 1.0e-09
+  max_iter: 200
+  static_reg_polish_n_hom_cap: 500
+libsdp:
+  sdp_algorithm: bpsdp
+  sdp_error_convergence: 1.0e-05
+  sdp_objective_convergence: 1.0e-05
+  cg_convergence: 1.0e-09
+  maxiter: 100000
+benchmarks:
+  random_m4_seeds:
+  - 101
+  - 202
+  - 404
+  hubbard_m4:
+    t: 1.0
+    U: 4.0
+    pbc: true
+    na: 2
+    nb: 2
+  h6_m6:
+    basis: sto-3g
+    spacing_angstrom: 1.0
+    na: 3
+    nb: 3
+  hubbard_bath_m8:
+    plaquette_t: 1.0
+    U: 4.0
+    bath_v: 0.5
+    na: 4
+    nb: 4

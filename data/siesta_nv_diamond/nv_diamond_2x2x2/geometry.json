@@ -1,0 +1,161 @@
+{
+  "a0_ang": 3.567,
+  "cell_ang": [
+    [
+      0.0,
+      3.567,
+      3.567
+    ],
+    [
+      3.567,
+      0.0,
+      3.567
+    ],
+    [
+      3.567,
+      3.567,
+      0.0
+    ]
+  ],
+  "xyz_ang": [
+    [
+      0.89175,
+      0.89175,
+      0.89175
+    ],
+    [
+      0.89175,
+      -0.89175,
+      -0.89175
+    ],
+    [
+      -0.89175,
+      0.89175,
+      -0.89175
+    ],
+    [
+      -0.89175,
+      -0.89175,
+      0.89175
+    ],
+    [
+      1.7835,
+      1.7835,
+      0.0
+    ],
+    [
+      1.7835,
+      0.0,
+      1.7835
+    ],
+    [
+      3.567,
+      1.7835,
+      1.7835
+    ],
+    [
+      4.45875,
+      2.67525,
+      2.67525
+    ],
+    [
+      0.0,
+      1.7835,
+      1.7835
+    ],
+    [
+      1.7835,
+      3.567,
+      1.7835
+    ],
+    [
+      2.67525,
+      4.45875,
+      2.67525
+    ],
+    [
+      1.7835,
+      1.7835,
+      3.567
+    ],
+    [
+      2.67525,
+      2.67525,
+      4.45875
+    ],
+    [
+      3.567,
+      3.567,
+      3.567
+    ],
+    [
+      4.45875,
+      4.45875,
+      4.45875
+    ]
+  ],
+  "species": [
+    "N",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C"
+  ],
+  "species_idx": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "vacancy_ang": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pseudo_checks": {
+    "C.psml": {
+      "path": "/Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/C.psml",
+      "sha256": "1eef0a7c0f0808ac968b43f3c744206f7ccda4af33313999b6c914552a9af7c6",
+      "verified": true
+    },
+    "N.psml": {
+      "path": "/Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/N.psml",
+      "sha256": "691c380a778fb6234028c994766364d998a14371860b7e9c855be773158ef43f",
+      "verified": true
+    }
+  },
+  "siesta_bin": "/Users/pseelma1/Desktop/Antigravity Repos/aether-q/.conda-env/bin/siesta",
+  "mesh_cutoff_ry": 250.0,
+  "kgrid": [
+    2,
+    2,
+    2
+  ],
+  "energy_shift_mev": 150.0,
+  "electronic_temp_k": 300.0,
+  "dm_mixing_weight": 0.05,
+  "dm_number_pulay": 8,
+  "dm_tolerance": 1e-06,
+  "max_scf_iterations": 150
+}

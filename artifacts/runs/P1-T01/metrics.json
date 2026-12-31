@@ -1,0 +1,99 @@
+{
+  "task_id": "P1-T01",
+  "hypothesis_id": "H-101",
+  "parent_commit": "9dd08d994384f56e559d085afb7c93322949cb8e",
+  "hubbard_6x6_u0_imp_rdm_err": 5.2735593669694936e-15,
+  "hubbard_6x6_half_filled_apbcx_imp_rdm_err": 5.2735593669694936e-15,
+  "hubbard_6x6_half_filled_apbcx_gap": 0.5358983848622456,
+  "hubbard_6x6_half_filled_idem_err": 1.2212453270876722e-15,
+  "hubbard_6x6_half_filled_M": 8,
+  "hubbard_6x6_doped_N28_twist_imp_rdm_err": 2.1649348980190553e-15,
+  "hubbard_6x6_doped_N28_twist_gap": 0.19980084500925527,
+  "hubbard_6x6_doped_N28_twist_idem_err": 7.771652367842407e-16,
+  "hubbard_6x6_doped_N28_apbcx_idem_err": 2.7755575615628914e-15,
+  "siesta_graphene_u0_imp_rdm_err": 9.631184738623233e-15,
+  "siesta_graphene_3x3": {
+    "shifted_1_6": {
+      "k_frac": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.0
+      ],
+      "n_orbitals": 234,
+      "n_elec_per_spin": 36,
+      "homo_lumo_gap_eV": 1.7881653254101266,
+      "cond_S": 135747.2901279002,
+      "lambda_min_S": 4.04611616230324e-05,
+      "n_imp": 4,
+      "n_bath": 4,
+      "M": 8,
+      "n_active_elec": 4,
+      "n_core_elec": 32,
+      "imp_rdm_err": 5.828670879282072e-16,
+      "proj_idempotency_err": 8.890380800273116e-16,
+      "energy_recon_err_eV": 5.684341886080802e-14,
+      "bath_svs": [
+        0.48497586704119755,
+        0.3900723536629377,
+        0.03832784972525887,
+        0.014279851450459005
+      ]
+    },
+    "gamma_folded_K": {
+      "k_frac": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_orbitals": 234,
+      "n_elec_per_spin": 36,
+      "homo_lumo_gap_eV": 5.141025373927524e-06,
+      "cond_S": 142207.4745768602,
+      "lambda_min_S": 3.888466196923509e-05,
+      "n_imp": 4,
+      "n_bath": 4,
+      "M": 8,
+      "n_active_elec": 4,
+      "n_core_elec": 32,
+      "imp_rdm_err": 9.631184738623233e-15,
+      "proj_idempotency_err": 2.398081733190338e-14,
+      "energy_recon_err_eV": 2.8421709430404007e-13,
+      "bath_svs": [
+        0.4992390839492862,
+        0.44914302284498947,
+        0.029907567364999287,
+        0.02197686904841696
+      ]
+    }
+  },
+  "siesta_primitive_dirac_K_cond_S": 142207.4745770068,
+  "siesta_primitive_dirac_K_lambda_min_S": 3.8884661969194936e-05,
+  "siesta_primitive_dirac_K_gap_eV": 5.141025366442433e-06,
+  "jax_fermi_dirac_hubbard_elec_err": 3.552713678800501e-15,
+  "jax_fermi_dirac_dirac_K_elec_err": 1.7763568394002505e-15,
+  "chebyshev_foe_hubbard_deg80_max_err": 0.00021319824272625354,
+  "chebyshev_foe_hubbard_deg220_max_err": 1.3940085766273036e-08,
+  "dirac_K_foe_grad_nan_count": 0,
+  "dirac_K_foe_grad_fd_abs_err": 1.5496953156488025e-10,
+  "m_gt_24_rejected": true,
+  "m_gt_24_rejected_siesta": true,
+  "m_gt_24_rejected_hubbard": true,
+  "deeph_dock_bundle_valid": true,
+  "deeph_dock_status": {
+    "installed": true,
+    "version": "0.9.11",
+    "constants_loaded": true,
+    "translator_importable": false,
+    "translator_import_error": "ModuleNotFoundError: No module named 'joblib'",
+    "filenames": {
+      "poscar": "POSCAR",
+      "info": "info.json",
+      "hamiltonian": "hamiltonian.h5",
+      "overlap": "overlap.h5",
+      "density_matrix": "density_matrix.h5",
+      "fermi_energy": "fermi_energy.json"
+    }
+  },
+  "deeph_dock_metadata_n_orbitals": 26,
+  "benchmark_wall_time_s": 7.2347216670004855
+}

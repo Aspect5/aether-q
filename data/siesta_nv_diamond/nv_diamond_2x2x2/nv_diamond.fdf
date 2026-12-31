@@ -1,0 +1,63 @@
+SystemName          diamond_nv_minus_2x2x2
+SystemLabel         nv_diamond
+
+NumberOfAtoms       15
+NumberOfSpecies     2
+
+%block ChemicalSpeciesLabel
+  1  6  C
+  2  7  N
+%endblock ChemicalSpeciesLabel
+
+NetCharge           -1.000000
+
+PAO.BasisSize       DZP
+PAO.EnergyShift     150.0 meV
+
+LatticeConstant     1.0 Ang
+%block LatticeVectors
+   0.000000000000000   3.567000000000000   3.567000000000000
+   3.567000000000000   0.000000000000000   3.567000000000000
+   3.567000000000000   3.567000000000000   0.000000000000000
+%endblock LatticeVectors
+
+AtomicCoordinatesFormat  Ang
+%block AtomicCoordinatesAndAtomicSpecies
+   0.891750000000000   0.891750000000000   0.891750000000000  2  N
+   0.891750000000000  -0.891750000000000  -0.891750000000000  1  C
+  -0.891750000000000   0.891750000000000  -0.891750000000000  1  C
+  -0.891750000000000  -0.891750000000000   0.891750000000000  1  C
+   1.783500000000000   1.783500000000000   0.000000000000000  1  C
+   1.783500000000000   0.000000000000000   1.783500000000000  1  C
+   3.567000000000000   1.783500000000000   1.783500000000000  1  C
+   4.458750000000000   2.675250000000000   2.675250000000000  1  C
+   0.000000000000000   1.783500000000000   1.783500000000000  1  C
+   1.783500000000000   3.567000000000000   1.783500000000000  1  C
+   2.675250000000000   4.458750000000000   2.675250000000000  1  C
+   1.783500000000000   1.783500000000000   3.567000000000000  1  C
+   2.675250000000000   2.675250000000000   4.458750000000000  1  C
+   3.567000000000000   3.567000000000000   3.567000000000000  1  C
+   4.458750000000000   4.458750000000000   4.458750000000000  1  C
+%endblock AtomicCoordinatesAndAtomicSpecies
+
+%block kgrid.MonkhorstPack
+   2   0   0   0.0
+   0   2   0   0.0
+   0   0   2   0.0
+%endblock kgrid.MonkhorstPack
+
+XC.functional       GGA
+XC.authors          PBE
+
+MeshCutoff          250.0 Ry
+ElectronicTemperature  300.0 K
+
+DM.MixingWeight     0.05
+DM.NumberPulay      8
+DM.Tolerance        1.0e-06
+MaxSCFIterations    150
+
+SaveHS              true
+WriteDM             true
+WriteCoorStep       false
+MD.NumCGsteps       0

@@ -1,0 +1,34 @@
+=== Aether-Q Lean 4.37.1 Exact Integer SDP Dual Certificate Verifier ===
+schema_version:            aether_q.lean4_dual_cert.v1
+dims:                      n_rdm=198, n_hom=199, m_hom=43, n_blocks=13
+effective_scale:           1000000000000
+Z2_total_scale:            2000000000000
+max_rdm_stationarity_res:  0
+t_coord_stationarity_res:  0
+max_all_stationarity_res:  0
+stationarity_exact_zero:   true
+all_blocks_strictly_psd:   true
+max_shift_int:             0
+blocks_verified:           13/13
+ldlt_exact_rat_verified:   13/13
+  block d1a (d=4): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=9148744373149017536, unshifted_min=-4683, ldlt=OK
+  block d1b (d=4): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=9157498841590825688, unshifted_min=-4680, ldlt=OK
+  block q1a (d=4): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=9139999993607657865, unshifted_min=-4682, ldlt=OK
+  block q1b (d=4): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=9169999989394708689, unshifted_min=-4676, ldlt=OK
+  block d2aa (d=6): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=17446870234764637272, unshifted_min=-107079, ldlt=OK
+  block d2bb (d=6): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=17426813398364635089, unshifted_min=-107077, ldlt=OK
+  block d2ab (d=16): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=9097425599667782921, unshifted_min=-3596871022669, ldlt=OK
+  block q2aa (d=6): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=17626757141359018239, unshifted_min=-107357, ldlt=OK
+  block q2bb (d=6): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=17623671108942560387, unshifted_min=-107360, ldlt=OK
+  block q2ab (d=16): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=9284397611831989856, unshifted_min=-3234412128183, ldlt=OK
+  block g2_ab (d=16): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=7683501017369406962, unshifted_min=-23188407368499801, ldlt=OK
+  block g2_ba (d=16): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=7639063306837653375, unshifted_min=-22659847772426750, ldlt=OK
+  block g2_spin (d=32): method=cholesky_gershgorin_int, shift=0, gersh_min_margin=3039817909241000455, unshifted_min=-617934725956828, ldlt=OK
+E_core_rat:                0 / 1
+b_dot_y_int:               -2103599006698
+E_dual_rat:                -1051799503349 / 500000000000
+shift_penalty_rat:         0 / 1
+E_certified_rat:           -1051799503349 / 500000000000
+E_certified_dec_12_trunc:  -2.103599006698
+E_certified_dec_15_trunc:  -2.103599006698000
+STATUS: VERIFIED (PASS)

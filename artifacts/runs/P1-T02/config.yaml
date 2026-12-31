@@ -1,0 +1,12 @@
+task_id: P1-T02
+phase: 1
+assignee: redteam_auditor
+target_module: src/aether_q/bath_bridge.py
+test_suite: tests/test_redteam_bath_bridge.py
+parent_commit: 9dd08d994384f56e559d085afb7c93322949cb8e
+python_bin: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/.conda-env/bin/python
+pytest_bin: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/.conda-env/bin/pytest
+siesta_data_dir: data/siesta_graphene
+eps_cond_default: 1.0e-10
+n_max_active_default: 24
+foe_random_hermitian_perturbations: 20

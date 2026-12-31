@@ -1,0 +1,19 @@
+=== TAMPER TEST: y ===
+FAIL: Certificate verification rejected '/tmp/p3t02_tamper_y.json': STATIONARITY FAILED: 4 nonzero RDM coords (first: res[0] = -2), t_coord res[198] = 0, max|res| = 2
+EXIT_CODE=1
+
+=== TAMPER TEST: z ===
+FAIL: Certificate verification rejected '/tmp/p3t02_tamper_z.json': block[g2_spin]: computed Gershgorin min margin 3031455555244331904 != claimed 3039817909241000455
+EXIT_CODE=1
+
+=== TAMPER TEST: l ===
+FAIL: Certificate verification rejected '/tmp/p3t02_tamper_l.json': block[d1a]: computed Gershgorin min margin 9148714394237806176 != claimed 9148744373149017536
+EXIT_CODE=1
+
+=== TAMPER TEST: ebound ===
+FAIL: Certificate verification rejected '/tmp/p3t02_tamper_ebound.json': E_certified_rat MISMATCH: computed -1051799503349 / 500000000000 (-2.103599006698) != claimed -262949875837 / 125000000000
+EXIT_CODE=1
+
+=== TAMPER TEST: negshift ===
+FAIL: Certificate verification rejected '/tmp/p3t02_tamper_negshift.json': block[d1a].witness.shift_int must be >= 0, got -1
+EXIT_CODE=1

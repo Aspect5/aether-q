@@ -1,0 +1,52 @@
+task_id: P2-T02a
+phase: 2
+hypothesis_id: H-201
+parent_commit: 9dd08d994384f56e559d085afb7c93322949cb8e
+jax_enable_x64: true
+ansatz: SJ-NBF (two-body Gutzwiller/dd/ss + neural Jastrow + neural backflow + optional
+  spin-parity singlet projection)
+optimizer: MinSR (dual Woodbury stochastic reconfiguration) with geometric shift annealing;
+  optional variance-regularized AdamW
+mcmc_proposals:
+  single_spin_hop_prob: 0.55
+  spin_exchange_prob: 0.25
+  double_spin_hop_prob: 0.2
+hubbard_2x2_config:
+  jastrow_hidden:
+  - 16
+  backflow_hidden:
+  - 16
+  spin_parity: 1
+  n_epochs: 200
+  lr: 0.25
+  diag_shift: 0.03
+  min_diag_shift: 0.001
+  max_step_norm: 0.4
+  n_chains: 128
+  n_steps: 16
+  train_seed: 303
+  eval_seed: 9001
+  eval_n_chains: 128
+  eval_n_steps: 64
+hubbard_2x4_config:
+  jastrow_hidden:
+  - 24
+  backflow_hidden:
+  - 24
+  spin_parity: 1
+  n_epochs: 100
+  lr: 0.25
+  diag_shift: 0.03
+  min_diag_shift: 0.002
+  max_step_norm: 0.4
+  n_chains: 128
+  n_steps: 4
+  train_seed: 303
+  eval_seed: 7007
+  eval_n_chains: 128
+  eval_n_steps: 32
+thresholds:
+  exact_eloc_vs_fci_err: 1.0e-11
+  exact_rdm_energy_consistency_err: 1.0e-11
+  hubbard_2x2_u8_energy_err: 0.01
+  variational_bound_valid: true

@@ -1,0 +1,80 @@
+{
+  "task_id": "P3-T02",
+  "phase": 3,
+  "hypothesis_id": "H-301",
+  "git_sha": "9dd08d994384f56e559d085afb7c93322949cb8e",
+  "lean_version": "4.37.1",
+  "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "remote_host": "ubuntu@director-compute",
+  "verifier_path": "lean_verifier/VerifySdpCert.lean",
+  "pure_lean_stdlib_only": true,
+  "uses_mathlib": false,
+  "uses_float": false,
+  "input_cert": "artifacts/runs/P2-T03/hubbard4_s0_lean_cert.json",
+  "clean_verify_exit_code": 0,
+  "clean_verify_wall_s": 4.323,
+  "clean_verify_user_s": 1.666,
+  "clean_verify_sys_s": 0.544,
+  "n_rdm_vars": 198,
+  "n_hom_vars": 199,
+  "m_hom_eq": 43,
+  "n_blocks": 13,
+  "effective_scale": "1000000000000",
+  "Z2_total_scale": "2000000000000",
+  "max_rdm_stationarity_res": "0",
+  "t_coord_stationarity_res": "0",
+  "max_all_stationarity_res": "0",
+  "stationarity_exact_zero": true,
+  "all_blocks_strictly_psd": true,
+  "max_shift_int": "0",
+  "cholesky_gershgorin_blocks_verified": 13,
+  "ldlt_exact_rat_blocks_verified": 13,
+  "E_core_rat": ["0", "1"],
+  "b_dot_y_int": "-2103599006698",
+  "E_dual_rat": ["-1051799503349", "500000000000"],
+  "shift_penalty_rat": ["0", "1"],
+  "E_certified_rat": ["-1051799503349", "500000000000"],
+  "E_certified_dec_12_trunc": "-2.103599006698",
+  "E_certified_dec_15_trunc": "-2.103599006698000",
+  "E_certified_float_p2_t03": -2.103599006698,
+  "E_certified_diff_vs_p2_t03_rat_float": 0.0,
+  "E_certified_recon_p2_t03": -2.1035990066963706,
+  "E_certified_diff_vs_p2_t03_recon": 1.6293633109398797e-12,
+  "E_fci_ref_p2_t03": -2.102748483462067,
+  "gap_to_fci_ha": 0.0008505232359330428,
+  "strict_le_fci": true,
+  "all_tampers_caught": true,
+  "tamper_tests": {
+    "y": {
+      "mutation": "y_int[0] += 1",
+      "exit_code": 1,
+      "caught": true,
+      "reason": "STATIONARITY FAILED: 4 nonzero RDM coords (first: res[0] = -2), t_coord res[198] = 0, max|res| = 2"
+    },
+    "z": {
+      "mutation": "Z2_int['g2_spin'][0][0] -= 1",
+      "exit_code": 1,
+      "caught": true,
+      "reason": "block[g2_spin]: computed Gershgorin min margin 3031455555244331904 != claimed 3039817909241000455"
+    },
+    "l": {
+      "mutation": "psd_witnesses['d1a']['L_int'][0][0] += 1000",
+      "exit_code": 1,
+      "caught": true,
+      "reason": "block[d1a]: computed Gershgorin min margin 9148714394237806176 != claimed 9148744373149017536"
+    },
+    "ebound": {
+      "mutation": "E_certified_rat[0] += 1",
+      "exit_code": 1,
+      "caught": true,
+      "reason": "E_certified_rat MISMATCH: computed -1051799503349 / 500000000000 (-2.103599006698) != claimed -262949875837 / 125000000000"
+    },
+    "negshift": {
+      "mutation": "psd_witnesses['d1a']['shift_int'] = -1",
+      "exit_code": 1,
+      "caught": true,
+      "reason": "block[d1a].witness.shift_int must be >= 0, got -1"
+    }
+  },
+  "remote_tmp_cleaned": true
+}

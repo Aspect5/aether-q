@@ -1,0 +1,158 @@
+{
+  "task_id": "P1-T02",
+  "phase": 1,
+  "auditor": "redteam_auditor",
+  "git_sha": "9dd08d994384f56e559d085afb7c93322949cb8e",
+  "parent_commit": "9dd08d994384f56e559d085afb7c93322949cb8e",
+  "verdict": "PASS",
+  "n_attacks_passed": 5,
+  "n_attacks_total": 5,
+  "pytest_duration_s": 42.30436301231384,
+  "attacks": {
+    "attack_1_anti_mock_and_real_siesta_integrity": {
+      "passed": true,
+      "ast_forbidden_imports": [],
+      "c_psml_sha256_verified": true,
+      "raw_sisl_cross_check_passed": true,
+      "bloch_folding_3x3_vs_9_prim_passed": true,
+      "rot3d_spectrum_invariance_passed": true,
+      "missing_bundle_and_bad_elec_rejected": true,
+      "path_traversal_write_guard_passed": true
+    },
+    "attack_2_lowdin_conditioning_and_accuracy": {
+      "passed": true,
+      "cases": {
+        "prim_K": {
+          "n_orbitals": 26,
+          "n_elec_per_spin": 4,
+          "cond_S": 142207.4745770068,
+          "lambda_min_S": 3.8884661969194936e-05,
+          "occ_max_err_eV": 4.263256414560601e-14,
+          "dirac_max_err_eV": 1.4173980829909182e-14,
+          "all_abs_err_eV": 2.551075795054203e-09,
+          "all_rel_err": 1.117465058507887e-11,
+          "Sinv_S_Sinv_err": 2.6982135883567577e-12
+        },
+        "3x3_Gamma": {
+          "n_orbitals": 234,
+          "n_elec_per_spin": 36,
+          "cond_S": 142207.4745768602,
+          "lambda_min_S": 3.888466196923509e-05,
+          "occ_max_err_eV": 4.938272013532696e-13,
+          "dirac_max_err_eV": 2.1499690963904926e-14,
+          "all_abs_err_eV": 2.646771690706373e-09,
+          "all_rel_err": 1.159383381689538e-11,
+          "Sinv_S_Sinv_err": 1.978195385277104e-12
+        },
+        "3x3_shifted": {
+          "n_orbitals": 234,
+          "n_elec_per_spin": 36,
+          "cond_S": 135747.2901279002,
+          "lambda_min_S": 4.04611616230324e-05,
+          "occ_max_err_eV": 8.704148513061227e-13,
+          "dirac_max_err_eV": 8.548717289613705e-15,
+          "all_abs_err_eV": 1.7139711872005137e-09,
+          "all_rel_err": 7.759290573870082e-12,
+          "Sinv_S_Sinv_err": 2.1032768149408227e-12
+        }
+      },
+      "cutoff_above_lambda_min_clean": true,
+      "synthetic_negative_roundoff_eig_clean": true
+    },
+    "attack_3_dirac_foe_gradient_stability": {
+      "passed": true,
+      "n_random_hermitian_perturbations": 20,
+      "includes_pauli_dirac_splitting_blocks": true,
+      "exact_2fold_prim_K_nan_count": 0,
+      "exact_4fold_3x3_gamma_nan_count": 0,
+      "fix_bounds_ad": 0.008548820727345243,
+      "fix_bounds_jvp": 0.008548820727345249,
+      "fix_bounds_fd": 0.008548820096265786,
+      "fix_bounds_ad_fd_abs_err": 6.310794577885082e-10,
+      "default_stopgrad_ad": 0.003234678854136287,
+      "default_stopgrad_fd": 0.011986515890960447,
+      "exact_eigh_fd_kT0p5_deg1500_rel_err": 3.5871630826236605e-07,
+      "mu_gradient_fd_check_passed": true,
+      "degree_1_2_jackson_edge_cases_passed": true
+    },
+    "attack_4_dmet_electron_conservation_and_u0_exactness": {
+      "passed": true,
+      "hubbard_6x6_analytical_dispersion_checked": true,
+      "hubbard_6x6_twists": [
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.25
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.17,
+          0.31
+        ]
+      ],
+      "hubbard_6x6_fillings_per_spin": [
+        0,
+        10,
+        14,
+        18,
+        22,
+        36
+      ],
+      "hubbard_6x6_half_filled_u0_imp_err": 5.2735593669694936e-15,
+      "hubbard_6x6_doped_N28_u0_imp_err": 2.1649348980190553e-15,
+      "siesta_3x3_gamma_u0_imp_err": 9.631184738623233e-15,
+      "siesta_runs_checked": [
+        "baseline_300Ry",
+        "rot3d_300Ry",
+        "baseline_500Ry",
+        "e3_rot_shift_300Ry"
+      ],
+      "siesta_6atom_n12_nbath9_M21_passed": true,
+      "completeness_and_energy_decomposition_passed": true
+    },
+    "attack_5_landmine3_active_space_ceiling": {
+      "passed": true,
+      "default_n_max_active": 24,
+      "M_24_passes": true,
+      "M_25_unentangled_rejected": true,
+      "M_25_rank1_entangled_rejected": true,
+      "M_26_hubbard_checker13_rejected": true,
+      "M_26_siesta_1atom_DZP_rejected": true,
+      "M_32_siesta_2atom_DZ_sp_rejected": true,
+      "invalid_imp_indices_rejected": true
+    }
+  },
+  "advisory_findings": [
+    {
+      "severity": "medium",
+      "component": "jax_chebyshev_foe_dm",
+      "finding": "Default degree=80 is severely under-resolved on wide SIESTA DZP spectra (true span 239.95 eV, Gershgorin span 441.74 eV): at kT=0.1 eV, max_dm_err=3.441e-02, tr_err=2.032e-01. With tight bounds [-20, 235] and degree=2000, max_dm_err drops to 9.559e-07."
+    },
+    {
+      "severity": "low",
+      "component": "jax_chebyshev_foe_dm",
+      "finding": "Gershgorin bounds use jax.lax.stop_gradient, so when e_min/e_max are omitted FD (1.198652e-02) diverges from AD/JVP (3.234679e-03) by 8.752e-03 at degree=80. Documented in docstring; fixed bounds match FD to 5.3e-11."
+    },
+    {
+      "severity": "low",
+      "component": "build_dmet_embedding",
+      "finding": "Does not validate idempotency or eigenvalue range [0, 1] of dm_ortho. Passing 2.0*dm (e.g., raw spin-unpolarized SIESTA DM without /2) silently succeeds and gives n_active_elec=8, n_core_elec=32 (sum=40 vs 72)."
+    },
+    {
+      "severity": "low",
+      "component": "build_dmet_embedding",
+      "finding": "n_max_active defaults to 24 (Landmine #3) and rejects M>24, but callers can explicitly pass n_max_active > 24 without raising."
+    },
+    {
+      "severity": "info",
+      "component": "deepx_dock",
+      "finding": "deepx_dock v0.9.11 constants load cleanly, while deepx_dock.convert.siesta.translate_siesta_to_deeph fails import (ModuleNotFoundError: No module named 'joblib'); bath_bridge loads real HSX/DM via sisl."
+    }
+  ]
+}

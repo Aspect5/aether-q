@@ -1,0 +1,18 @@
+task_id: "P2-T03"
+phase: 2
+hypothesis_id: "H-201"
+parent_commit: "9dd08d994384f56e559d085afb7c93322949cb8e"
+source_certificate: "artifacts/runs/P2-T01/hubbard4_s0_cert.json"
+verifier_module: "src/aether_q/sdp_certificate_verifier.py"
+test_suite: "tests/test_sdp_certificates.py"
+solver_imports_allowed: false
+tolerances:
+  mat_tol: 1.0e-12
+  stationarity_tol: 1.0e-7
+  fci_tol: 1.0e-9
+lean_export:
+  out_json: "artifacts/runs/P2-T03/hubbard4_s0_lean_cert.json"
+  scale: 1000000000000
+  cholesky_sub_scale: 100000000
+  include_exact_ldlt: true
+  max_ldlt_dim: 32

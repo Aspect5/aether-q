@@ -1,0 +1,56 @@
+task_id: P4-T01a
+hypothesis_id: H-401
+parent_commit: 9dd08d994384f56e559d085afb7c93322949cb8e
+siesta:
+  a0_ang: 3.567
+  supercell: '2x2x2 primitive FCC diamond (15 atoms: C14 N1)'
+  net_charge: -1.0
+  expected_electrons: 62.0
+  pao_basis_size: DZP
+  pao_energy_shift_mev: 150.0
+  xc: GGA-PBE
+  mesh_cutoff_ry: 250.0
+  kgrid:
+  - 2
+  - 2
+  - 2
+  electronic_temp_k: 300.0
+  dm_mixing_weight: 0.05
+  dm_number_pulay: 8
+  dm_tolerance: 1.0e-06
+  max_scf_iterations: 150
+  spin: non-polarized
+  projection_zetas:
+  - 1
+  - 2
+  c_pseudo: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/C.psml
+  n_pseudo: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/pseudos/N.psml
+pyscf_coulomb:
+  cluster: tetrahedral NC3H12-
+  basis: sto-3g
+  charge: -1
+  spin: 2
+  method: ROHF
+  d_ch_ang: 1.09
+  d_nh_ang: 1.01
+  eps_inf: 5.7
+  integral_notation: chemist (pq|rs)
+  double_counting_note: h1e_nv is projected directly from real spin-restricted SIESTA
+    5.4.2 PBE-DZP Gamma-point H_sym (without explicit double-counting subtraction
+    V_dc), while g2e_screened = g2e_bare / eps_inf uses ab initio PySCF sto-3g NC3H12-
+    integrals screened by diamond's experimental optical dielectric constant eps_inf
+    = 5.7. This omits a DFT-to-CI double-counting term V_dc (e.g., FLL or active-space
+    Hartree-XC subtraction), which can shift the diagonal a1-e splitting; however,
+    the 3A2 -> 1E spin-flip gap is governed primarily by the ex-ey exchange integral
+    K_{ex,ey}. Unscreened g2e_bare_ha is preserved alongside g2e_screened_ha for sensitivity
+    checks.
+active_space:
+  orbital_labels:
+  - a1_N
+  - a1_C
+  - ex
+  - ey
+  n_orb: 4
+  n_elec: 6
+  E_core_ha: 0.0
+  bundle_path: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/artifacts/runs/P4-T01a/nv_active_space.npz

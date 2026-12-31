@@ -1,0 +1,43 @@
+task_id: P1-T01
+phase: 1
+hypothesis_id: H-101
+parent_commit: 9dd08d994384f56e559d085afb7c93322949cb8e
+python_packages:
+  jax: 0.12.2
+  numpy: 2.5.5
+  sisl: 0.20.0
+  deepx_dock:
+    installed: true
+    version: 0.9.11
+    constants_loaded: true
+    translator_importable: false
+    translator_import_error: 'ModuleNotFoundError: No module named ''joblib'''
+    filenames:
+      poscar: POSCAR
+      info: info.json
+      hamiltonian: hamiltonian.h5
+      overlap: overlap.h5
+      density_matrix: density_matrix.h5
+      fermi_energy: fermi_energy.json
+siesta_source_dir: /Users/pseelma1/Desktop/Antigravity Repos/aether-q/data/siesta_graphene/baseline_300Ry
+lowdin:
+  eps_cond: 1.0e-10
+fermi_dirac:
+  kT_eV: 0.05
+  max_bisect_iters: 128
+chebyshev_foe:
+  kT_eV: 0.1
+  degrees_tested:
+  - 80
+  - 220
+  pad_frac: 0.05
+dmet:
+  n_max_active: 24
+  bath_sv_tol: 1.0e-08
+  core_occ_tol: 1.0e-08
+  hubbard_6x6_imp:
+  - 0
+  - 1
+  - 6
+  - 7
+  graphene_3x3_imp: atoms [0, 1] Carbon 2pz (Z1, Z2)
