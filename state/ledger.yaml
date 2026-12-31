@@ -1,16 +1,31 @@
 program: AETHER-Q
-phase: 0
+phase: reset
 phase_0_gate: VERIFIED
 bridge_doc_id: "1n8pIqezIthQr5ONZifbu6-FUBnjpMcMz9-SxYiaaN58"
-scope_lock: "Phase 0 ONLY COMPLETE; PAUSED for PI sign-off before Phase 1 / Wedge 1-3."
-forbidden_in_phase_0:
-  - "Lean 4 / mathlib4 (not installed)"
-  - "PySCF (not installed)"
-  - "Psi4 (not installed)"
-  - "libSDP (not installed)"
-  - "e3nn (not installed)"
-  - "GRPO / vLLM / SGLang (not installed)"
-  - "legacy 2023 mzjb/DeepH-pack (not cloned)"
+scope_lock: "Phases 0-4 were run on 4-orbital systems and audited on 2026-12-31 (audits/2026-12-31/AUDIT.md). Work continues only under reset_rules."
+reset_rules:
+  adopted: "2026-12-31"
+  prior_work: "docs/PRIOR_WORK.md"
+  benchmark_floor:
+    rule: "Core progress needs a target whose electron sector, after every usable symmetry, still has at least 1e10 states (80 GB per float64 vector)."
+    examples: "20 sites half filled without lattice symmetry passes (3.4e10). 20 periodic sites does not (about 4e8 at 80x reduction). 24 periodic sites passes narrowly (about 2e10 at 384x)."
+    also: "Exclude targets solved another way, such as 1D chains (Bethe ansatz, DMRG)."
+    four_orbital_runs: "regression fixtures only"
+  primary_milestone:
+    goal: "Replace state enumeration (at most 6 orbitals) with a symbolic normal-ordering check in Lean, polynomial in orbital count."
+    done_when:
+      - "A Lean theorem states that every accepted certificate gives a true lower bound, with no sorry, no native_decide and only the three standard axioms."
+      - "Rounding is charged to the bound exactly, with no float tolerance."
+      - "The 4 real certificates pass; the 7 existing forgeries and new operator-level forgeries are rejected in CI."
+      - "One certificate above the benchmark floor is accepted."
+  claims:
+    current_checker: "tested operator-binding verifier, not a proven theorem"
+    novelty: "unverified; see prior_work before writing any first-of-its-kind claim"
+  grpo:
+    status: parked
+    reason: "Within 0.5 points of restricted greedy at every budget on 16 fresh seeds."
+    reopen_when: "It beats restricted greedy and max-violation selection above the benchmark floor at matched wall time, on seeds fixed in advance."
+  bracket: "Report every lower bound with a variational upper bound and the width between them."
 hardware:
   tier_0_1_local:
     host: "Apple M4 Pro (macOS arm64)"
@@ -24,7 +39,7 @@ hardware:
     role: "Durable mirror and Linux backup host"
   tier_2_cluster:
     provider: "Altera Azure credit"
-    status: "locked_until_phase_0_signoff_and_tier1_smoke_pass"
+    status: "locked_until_primary_milestone_done"
     spent_usd: 0.0
   excluded_hosts:
     - host: "wrx80"

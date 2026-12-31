@@ -101,6 +101,7 @@ includes two such rows. The exported K=4 certificate is fine.
 - `pyproject.toml` omits jax, clarabel, pyscf, libsdp and optax.
 - `state/ledger.yaml` still says Phase 0 only, paused for PI sign-off before Phase 1. H-101 to H-401
   are still PENDING. Work continued through Phase 4 anyway.
+  Fixed since: the ledger now holds the reset rules and the hypotheses carry their audited outcomes.
 
 ## Fixed since the audit
 - **Paths.** `REPO_ROOT` is now derived from the file location.
