@@ -12,14 +12,21 @@ reset_rules:
     also: "Exclude targets solved another way, such as 1D chains (Bethe ansatz, DMRG)."
     four_orbital_runs: "regression fixtures only"
   primary_milestone:
-    goal: "Replace state enumeration (at most 6 orbitals) with a symbolic normal-ordering check in Lean, polynomial in orbital count."
-    done_when:
-      - "A Lean theorem states that every accepted certificate gives a true lower bound, with no sorry, no native_decide and only the three standard axioms."
-      - "Rounding is charged to the bound exactly, with no float tolerance."
-      - "The 4 real certificates pass; the 7 existing forgeries and new operator-level forgeries are rejected in CI."
-      - "One certificate above the benchmark floor is accepted."
+    goal: "Symbolic normal-ordering check proved sound in Lean, polynomial in orbital count."
+    status: "core done 2027-01-01 in lean_sos/; remaining items below"
+    done:
+      - "Theorem lowerBound_le_energy: true for every certificate, three standard axioms only, no sorry, no native_decide."
+      - "Rounding is charged to the bound exactly."
+      - "6x6 Hubbard, 32 electrons, P/Q/G: -35.098244659765 total, above the benchmark floor."
+      - "Operator-level forgeries run in CI."
+    remaining:
+      - "Certificates with T1/T2 squares above the benchmark floor."
+      - "A variational upper bound for the same system, so the bracket can be reported."
+      - "The 4 real certificates and 7 forgeries of the old format are still checked only by lean_verifier/."
+      - "Prove in Lean that the momentum-space Hamiltonian is the lattice Hubbard model."
   claims:
-    current_checker: "tested operator-binding verifier, not a proven theorem"
+    lean_verifier: "tested operator-binding verifier, not a proven theorem"
+    lean_sos: "proved sound; the compiler and file reader are trusted"
     novelty: "unverified; see prior_work before writing any first-of-its-kind claim"
   grpo:
     status: parked

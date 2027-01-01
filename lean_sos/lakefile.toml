@@ -1,0 +1,14 @@
+name = "car_sos"
+defaultTargets = ["CarSos", "carsos"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "CarSos"
+
+[[lean_exe]]
+name = "carsos"
+root = "Main"

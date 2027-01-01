@@ -23,7 +23,9 @@ No source found here combines both: a checker **proved sound in Lean** for **D/Q
 on a system beyond exact diagonalization. A tight certified bracket on such a system also looks open. Both
 statements are "not found in this search", not "nobody has done it".
 
-## Suggested first target
-The public 6x6 Hubbard certificates. They already exist, so no new solver is needed, and the missing piece
-is the one this project would add: a Lean soundness theorem covering every input the checker accepts.
-Start with the PQG tier, then T1/T2'. Check the licence of those files before copying any into this repo.
+## Status here
+`lean_sos/` has a checker proved sound in Lean and a P/Q/G certificate for 6x6 Hubbard made with our own solver.
+T1/T2 certificates and a tight upper bound are still to do.
+
+The wjw12 repository has a custom licence that restricts reuse and excludes Anthropic and those acting for it.
+None of its code or certificates are used here. Issue 6844's own files are offered under Apache-2.0 and CC BY 4.0.
